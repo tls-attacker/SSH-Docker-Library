@@ -46,4 +46,8 @@ for {set round 0} {$round < 4 && !$password_sent} {incr round} {
     }
 }
 
+# wait for the client to end by itself (the learner closes the connection at the end of each query): a time
+# limit here kills the client in the middle of a long query, which the learner then sees as a close after
+# a fixed time (libssh in T1: after ~6 s, step 28-31)
+set timeout -1
 expect eof

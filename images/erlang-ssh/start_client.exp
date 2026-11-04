@@ -22,7 +22,9 @@ switch -- $hostkey_prompt {
     }
 }
 
-set timeout 5
+# no time limit: while a call blocks (e.g. session_channel until the learner closes the connection), a timed-out
+# prompt would move on and end the script, killing erl in the middle of a long query; init:stop() ends it
+set timeout -1
 
 spawn /usr/local/bin/erl
 
