@@ -1,0 +1,9 @@
+services:
+  jsch-client-automated-2.28.8:
+    image: rub-nds/jsch-client-automated:2.28.8
+    build:
+      context: .
+      target: jsch-client-automated
+      args:
+        VERSION: "2.28.8"
+    profiles: [client-automated]

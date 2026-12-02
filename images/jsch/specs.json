@@ -1,0 +1,13 @@
+{
+    "name": "jsch",
+    "url": "https://github.com/mwiede/jsch",
+    "capabilities": {
+        "server": false,
+        "client": false,
+        "automatedClient": true
+    },
+    "multistage": true,
+    "automatedClientVersions": [
+        "2.28.8"
+    ]
+}
