@@ -1,0 +1,17 @@
+services:
+  net-ssh-ruby-client-automated-8.0.4:
+    image: rub-nds/net-ssh-ruby-client-automated:8.0.4
+    build:
+      context: .
+      target: net-ssh-ruby-client-automated
+      args:
+        VERSION: "8.0.4"
+    profiles: [client-automated]
+  net-ssh-ruby-client-automated-8.2.0:
+    image: rub-nds/net-ssh-ruby-client-automated:8.2.0
+    build:
+      context: .
+      target: net-ssh-ruby-client-automated
+      args:
+        VERSION: "8.2.0"
+    profiles: [client-automated]
