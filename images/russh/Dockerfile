@@ -67,15 +67,19 @@ ENTRYPOINT [ "/install/bin/russh-client" ]
 # Automated client: client_exec_simple patched (password-client.patch) to log
 # in with a password instead of a key, to prefer ecdh-sha2-nistp521 and to
 # answer the host key prompt as ACCEPT_HOSTKEY says. The patch applies to the
-# releases 0.50.1 to 0.62.7, see automatedClientVersions in specs.json.
+# releases 0.50.1 to 0.62.7, see automatedClientVersions in specs.json. In
+# 0.65, check_server_key takes a PublicKeyOrCertificate; for 0.65.4 the PATCH
+# build argument selects password-client-0.65.patch, the same change for it
+# (a host certificate is checked by the key it certifies).
 FROM russh-base AS russh-automated-build
 RUN apt-get update && \
     apt-get install -y --no-install-recommends patch \
     && rm -rf /var/lib/apt/lists/*
-COPY password-client.patch /app/
+COPY password-client*.patch /app/
+ARG PATCH=password-client.patch
 # optional, to bound the memory of the build
 ARG CARGO_BUILD_JOBS
-RUN patch -p1 < /app/password-client.patch && \
+RUN patch -p1 < "/app/${PATCH}" && \
     cargo build --release --manifest-path russh/Cargo.toml --example client_exec_simple && \
     cp target/release/examples/client_exec_simple /install/bin/russh-client-automated
 

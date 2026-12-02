@@ -569,240 +569,250 @@ services:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-2.24.1
+  asyncssh-client-2.24.2:
+    extends:
+      file: images/asyncssh/compose.yml
+      service: asyncssh-client-2.24.2
   asyncssh-client-automated-2.0.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.0.0
     ports:
-      - '23097:22'
+      - '23098:22'
   asyncssh-client-automated-2.0.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.0.1
     ports:
-      - '23098:22'
+      - '23099:22'
   asyncssh-client-automated-2.1.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.1.0
     ports:
-      - '23099:22'
+      - '23100:22'
   asyncssh-client-automated-2.2.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.2.0
     ports:
-      - '23100:22'
+      - '23101:22'
   asyncssh-client-automated-2.2.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.2.1
     ports:
-      - '23101:22'
+      - '23102:22'
   asyncssh-client-automated-2.3.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.3.0
     ports:
-      - '23102:22'
+      - '23103:22'
   asyncssh-client-automated-2.4.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.4.0
     ports:
-      - '23103:22'
+      - '23104:22'
   asyncssh-client-automated-2.4.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.4.1
     ports:
-      - '23104:22'
+      - '23105:22'
   asyncssh-client-automated-2.4.2:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.4.2
     ports:
-      - '23105:22'
+      - '23106:22'
   asyncssh-client-automated-2.5.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.5.0
     ports:
-      - '23106:22'
+      - '23107:22'
   asyncssh-client-automated-2.6.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.6.0
     ports:
-      - '23107:22'
+      - '23108:22'
   asyncssh-client-automated-2.7.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.7.0
     ports:
-      - '23108:22'
+      - '23109:22'
   asyncssh-client-automated-2.7.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.7.1
     ports:
-      - '23109:22'
+      - '23110:22'
   asyncssh-client-automated-2.7.2:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.7.2
     ports:
-      - '23110:22'
+      - '23111:22'
   asyncssh-client-automated-2.8.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.8.0
     ports:
-      - '23111:22'
+      - '23112:22'
   asyncssh-client-automated-2.8.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.8.1
     ports:
-      - '23112:22'
+      - '23113:22'
   asyncssh-client-automated-2.9.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.9.0
     ports:
-      - '23113:22'
+      - '23114:22'
   asyncssh-client-automated-2.10.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.10.0
     ports:
-      - '23114:22'
+      - '23115:22'
   asyncssh-client-automated-2.10.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.10.1
     ports:
-      - '23115:22'
+      - '23116:22'
   asyncssh-client-automated-2.11.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.11.0
     ports:
-      - '23116:22'
+      - '23117:22'
   asyncssh-client-automated-2.12.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.12.0
     ports:
-      - '23117:22'
+      - '23118:22'
   asyncssh-client-automated-2.13.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.13.0
     ports:
-      - '23118:22'
+      - '23119:22'
   asyncssh-client-automated-2.13.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.13.1
     ports:
-      - '23119:22'
+      - '23120:22'
   asyncssh-client-automated-2.14.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.14.0
     ports:
-      - '23120:22'
+      - '23121:22'
   asyncssh-client-automated-2.14.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.14.1
     ports:
-      - '23121:22'
+      - '23122:22'
   asyncssh-client-automated-2.14.2:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.14.2
     ports:
-      - '23122:22'
+      - '23123:22'
   asyncssh-client-automated-2.15.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.15.0
     ports:
-      - '23123:22'
+      - '23124:22'
   asyncssh-client-automated-2.16.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.16.0
     ports:
-      - '23124:22'
+      - '23125:22'
   asyncssh-client-automated-2.17.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.17.0
     ports:
-      - '23125:22'
+      - '23126:22'
   asyncssh-client-automated-2.18.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.18.0
     ports:
-      - '23126:22'
+      - '23127:22'
   asyncssh-client-automated-2.19.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.19.0
     ports:
-      - '23127:22'
+      - '23128:22'
   asyncssh-client-automated-2.20.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.20.0
     ports:
-      - '23128:22'
+      - '23129:22'
   asyncssh-client-automated-2.21.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.21.0
     ports:
-      - '23129:22'
+      - '23130:22'
   asyncssh-client-automated-2.21.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.21.1
     ports:
-      - '23130:22'
+      - '23131:22'
   asyncssh-client-automated-2.22.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.22.0
     ports:
-      - '23131:22'
+      - '23132:22'
   asyncssh-client-automated-2.23.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.23.0
     ports:
-      - '23132:22'
+      - '23133:22'
   asyncssh-client-automated-2.23.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.23.1
     ports:
-      - '23133:22'
+      - '23134:22'
   asyncssh-client-automated-2.24.0:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.24.0
     ports:
-      - '23134:22'
+      - '23135:22'
   asyncssh-client-automated-2.24.1:
     extends:
       file: images/asyncssh/compose.yml
       service: asyncssh-client-automated-2.24.1
     ports:
-      - '23135:22'
+      - '23136:22'
+  asyncssh-client-automated-2.24.2:
+    extends:
+      file: images/asyncssh/compose.yml
+      service: asyncssh-client-automated-2.24.2
+    ports:
+      - '23137:22'
   bitvise-server-8.15:
     extends:
       file: images/bitvise/compose.yml
@@ -3967,918 +3977,928 @@ services:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-29.1.2
+  erlang-ssh-client-29.1.3:
+    extends:
+      file: images/erlang-ssh/compose.yml
+      service: erlang-ssh-client-29.1.3
   erlang-ssh-client-automated-17.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-17.5
     ports:
-      - '26304:22'
+      - '26305:22'
   erlang-ssh-client-automated-17.5.6.9:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-17.5.6.9
     ports:
-      - '26305:22'
+      - '26306:22'
   erlang-ssh-client-automated-18.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.1
     ports:
-      - '26306:22'
+      - '26307:22'
   erlang-ssh-client-automated-18.1.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.1.4
     ports:
-      - '26307:22'
+      - '26308:22'
   erlang-ssh-client-automated-18.2.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.2.1
     ports:
-      - '26308:22'
+      - '26309:22'
   erlang-ssh-client-automated-18.2.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.2.3
     ports:
-      - '26309:22'
+      - '26310:22'
   erlang-ssh-client-automated-18.3.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4
     ports:
-      - '26310:22'
+      - '26311:22'
   erlang-ssh-client-automated-18.3.4.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.1
     ports:
-      - '26311:22'
+      - '26312:22'
   erlang-ssh-client-automated-18.3.4.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.4
     ports:
-      - '26312:22'
+      - '26313:22'
   erlang-ssh-client-automated-18.3.4.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.5
     ports:
-      - '26313:22'
+      - '26314:22'
   erlang-ssh-client-automated-18.3.4.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.7
     ports:
-      - '26314:22'
+      - '26315:22'
   erlang-ssh-client-automated-18.3.4.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.8
     ports:
-      - '26315:22'
+      - '26316:22'
   erlang-ssh-client-automated-18.3.4.11:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-18.3.4.11
     ports:
-      - '26316:22'
+      - '26317:22'
   erlang-ssh-client-automated-19.0:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.0
     ports:
-      - '26317:22'
+      - '26318:22'
   erlang-ssh-client-automated-19.0.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.0.7
     ports:
-      - '26318:22'
+      - '26319:22'
   erlang-ssh-client-automated-19.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.1
     ports:
-      - '26319:22'
+      - '26320:22'
   erlang-ssh-client-automated-19.1.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.1.6
     ports:
-      - '26320:22'
+      - '26321:22'
   erlang-ssh-client-automated-19.2.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.2.3
     ports:
-      - '26321:22'
+      - '26322:22'
   erlang-ssh-client-automated-19.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3
     ports:
-      - '26322:22'
+      - '26323:22'
   erlang-ssh-client-automated-19.3.6.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3.6.4
     ports:
-      - '26323:22'
+      - '26324:22'
   erlang-ssh-client-automated-19.3.6.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3.6.5
     ports:
-      - '26324:22'
+      - '26325:22'
   erlang-ssh-client-automated-19.3.6.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3.6.7
     ports:
-      - '26325:22'
+      - '26326:22'
   erlang-ssh-client-automated-19.3.6.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3.6.8
     ports:
-      - '26326:22'
+      - '26327:22'
   erlang-ssh-client-automated-19.3.6.13:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-19.3.6.13
     ports:
-      - '26327:22'
+      - '26328:22'
   erlang-ssh-client-automated-20.0.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.0.2
     ports:
-      - '26328:22'
+      - '26329:22'
   erlang-ssh-client-automated-20.0.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.0.5
     ports:
-      - '26329:22'
+      - '26330:22'
   erlang-ssh-client-automated-20.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.1
     ports:
-      - '26330:22'
+      - '26331:22'
   erlang-ssh-client-automated-20.1.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.1.5
     ports:
-      - '26331:22'
+      - '26332:22'
   erlang-ssh-client-automated-20.1.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.1.7
     ports:
-      - '26332:22'
+      - '26333:22'
   erlang-ssh-client-automated-20.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.2
     ports:
-      - '26333:22'
+      - '26334:22'
   erlang-ssh-client-automated-20.2.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.2.3
     ports:
-      - '26334:22'
+      - '26335:22'
   erlang-ssh-client-automated-20.2.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.2.4
     ports:
-      - '26335:22'
+      - '26336:22'
   erlang-ssh-client-automated-20.3.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.1
     ports:
-      - '26336:22'
+      - '26337:22'
   erlang-ssh-client-automated-20.3.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.3
     ports:
-      - '26337:22'
+      - '26338:22'
   erlang-ssh-client-automated-20.3.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.5
     ports:
-      - '26338:22'
+      - '26339:22'
   erlang-ssh-client-automated-20.3.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8
     ports:
-      - '26339:22'
+      - '26340:22'
   erlang-ssh-client-automated-20.3.8.13:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.13
     ports:
-      - '26340:22'
+      - '26341:22'
   erlang-ssh-client-automated-20.3.8.15:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.15
     ports:
-      - '26341:22'
+      - '26342:22'
   erlang-ssh-client-automated-20.3.8.20:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.20
     ports:
-      - '26342:22'
+      - '26343:22'
   erlang-ssh-client-automated-20.3.8.23:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.23
     ports:
-      - '26343:22'
+      - '26344:22'
   erlang-ssh-client-automated-20.3.8.24:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.24
     ports:
-      - '26344:22'
+      - '26345:22'
   erlang-ssh-client-automated-20.3.8.25:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.25
     ports:
-      - '26345:22'
+      - '26346:22'
   erlang-ssh-client-automated-20.3.8.26:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-20.3.8.26
     ports:
-      - '26346:22'
+      - '26347:22'
   erlang-ssh-client-automated-21.0.9:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.0.9
     ports:
-      - '26347:22'
+      - '26348:22'
   erlang-ssh-client-automated-21.1.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.1.4
     ports:
-      - '26348:22'
+      - '26349:22'
   erlang-ssh-client-automated-21.2.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.2.1
     ports:
-      - '26349:22'
+      - '26350:22'
   erlang-ssh-client-automated-21.2.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.2.7
     ports:
-      - '26350:22'
+      - '26351:22'
   erlang-ssh-client-automated-21.3.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.3
     ports:
-      - '26351:22'
+      - '26352:22'
   erlang-ssh-client-automated-21.3.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.6
     ports:
-      - '26352:22'
+      - '26353:22'
   erlang-ssh-client-automated-21.3.8.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.6
     ports:
-      - '26353:22'
+      - '26354:22'
   erlang-ssh-client-automated-21.3.8.9:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.9
     ports:
-      - '26354:22'
+      - '26355:22'
   erlang-ssh-client-automated-21.3.8.11:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.11
     ports:
-      - '26355:22'
+      - '26356:22'
   erlang-ssh-client-automated-21.3.8.14:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.14
     ports:
-      - '26356:22'
+      - '26357:22'
   erlang-ssh-client-automated-21.3.8.17:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.17
     ports:
-      - '26357:22'
+      - '26358:22'
   erlang-ssh-client-automated-21.3.8.21:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.21
     ports:
-      - '26358:22'
+      - '26359:22'
   erlang-ssh-client-automated-21.3.8.24:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-21.3.8.24
     ports:
-      - '26359:22'
+      - '26360:22'
   erlang-ssh-client-automated-22.0.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.0.7
     ports:
-      - '26360:22'
+      - '26361:22'
   erlang-ssh-client-automated-22.1.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.1.8
     ports:
-      - '26361:22'
+      - '26362:22'
   erlang-ssh-client-automated-22.2.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.2.1
     ports:
-      - '26362:22'
+      - '26363:22'
   erlang-ssh-client-automated-22.2.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.2.8
     ports:
-      - '26363:22'
+      - '26364:22'
   erlang-ssh-client-automated-22.3.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.2
     ports:
-      - '26364:22'
+      - '26365:22'
   erlang-ssh-client-automated-22.3.4.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.4.8
     ports:
-      - '26365:22'
+      - '26366:22'
   erlang-ssh-client-automated-22.3.4.10:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.4.10
     ports:
-      - '26366:22'
+      - '26367:22'
   erlang-ssh-client-automated-22.3.4.16:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.4.16
     ports:
-      - '26367:22'
+      - '26368:22'
   erlang-ssh-client-automated-22.3.4.21:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.4.21
     ports:
-      - '26368:22'
+      - '26369:22'
   erlang-ssh-client-automated-22.3.4.26:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-22.3.4.26
     ports:
-      - '26369:22'
+      - '26370:22'
   erlang-ssh-client-automated-23.0.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.0.4
     ports:
-      - '26370:22'
+      - '26371:22'
   erlang-ssh-client-automated-23.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.1
     ports:
-      - '26371:22'
+      - '26372:22'
   erlang-ssh-client-automated-23.1.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.1.2
     ports:
-      - '26372:22'
+      - '26373:22'
   erlang-ssh-client-automated-23.1.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.1.3
     ports:
-      - '26373:22'
+      - '26374:22'
   erlang-ssh-client-automated-23.1.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.1.4
     ports:
-      - '26374:22'
+      - '26375:22'
   erlang-ssh-client-automated-23.1.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.1.5
     ports:
-      - '26375:22'
+      - '26376:22'
   erlang-ssh-client-automated-23.2.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.2.1
     ports:
-      - '26376:22'
+      - '26377:22'
   erlang-ssh-client-automated-23.2.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.2.5
     ports:
-      - '26377:22'
+      - '26378:22'
   erlang-ssh-client-automated-23.2.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.2.7
     ports:
-      - '26378:22'
+      - '26379:22'
   erlang-ssh-client-automated-23.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3
     ports:
-      - '26379:22'
+      - '26380:22'
   erlang-ssh-client-automated-23.3.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4
     ports:
-      - '26380:22'
+      - '26381:22'
   erlang-ssh-client-automated-23.3.4.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.1
     ports:
-      - '26381:22'
+      - '26382:22'
   erlang-ssh-client-automated-23.3.4.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.2
     ports:
-      - '26382:22'
+      - '26383:22'
   erlang-ssh-client-automated-23.3.4.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.7
     ports:
-      - '26383:22'
+      - '26384:22'
   erlang-ssh-client-automated-23.3.4.10:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.10
     ports:
-      - '26384:22'
+      - '26385:22'
   erlang-ssh-client-automated-23.3.4.14:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.14
     ports:
-      - '26385:22'
+      - '26386:22'
   erlang-ssh-client-automated-23.3.4.18:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-23.3.4.18
     ports:
-      - '26386:22'
+      - '26387:22'
   erlang-ssh-client-automated-24.0:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.0
     ports:
-      - '26387:22'
+      - '26388:22'
   erlang-ssh-client-automated-24.0.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.0.1
     ports:
-      - '26388:22'
+      - '26389:22'
   erlang-ssh-client-automated-24.0.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.0.2
     ports:
-      - '26389:22'
+      - '26390:22'
   erlang-ssh-client-automated-24.0.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.0.6
     ports:
-      - '26390:22'
+      - '26391:22'
   erlang-ssh-client-automated-24.1.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.1.6
     ports:
-      - '26391:22'
+      - '26392:22'
   erlang-ssh-client-automated-24.1.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.1.7
     ports:
-      - '26392:22'
+      - '26393:22'
   erlang-ssh-client-automated-24.2.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.2.1
     ports:
-      - '26393:22'
+      - '26394:22'
   erlang-ssh-client-automated-24.2.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.2.2
     ports:
-      - '26394:22'
+      - '26395:22'
   erlang-ssh-client-automated-24.3.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.3.4
     ports:
-      - '26395:22'
+      - '26396:22'
   erlang-ssh-client-automated-24.3.4.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.3.4.6
     ports:
-      - '26396:22'
+      - '26397:22'
   erlang-ssh-client-automated-24.3.4.9:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-24.3.4.9
     ports:
-      - '26397:22'
+      - '26398:22'
   erlang-ssh-client-automated-25.0:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.0
     ports:
-      - '26398:22'
+      - '26399:22'
   erlang-ssh-client-automated-25.0.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.0.4
     ports:
-      - '26399:22'
+      - '26400:22'
   erlang-ssh-client-automated-25.1.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.1.2
     ports:
-      - '26400:22'
+      - '26401:22'
   erlang-ssh-client-automated-25.2.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.2.2
     ports:
-      - '26401:22'
+      - '26402:22'
   erlang-ssh-client-automated-25.2.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.2.3
     ports:
-      - '26402:22'
+      - '26403:22'
   erlang-ssh-client-automated-25.3.0:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-25.3.0
     ports:
-      - '26403:22'
+      - '26404:22'
   erlang-ssh-client-automated-27.3.0.0:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.0.0
     ports:
-      - '26404:22'
+      - '26405:22'
   erlang-ssh-client-automated-27.3.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.2
     ports:
-      - '26405:22'
+      - '26406:22'
   erlang-ssh-client-automated-27.3.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.3
     ports:
-      - '26406:22'
+      - '26407:22'
   erlang-ssh-client-automated-27.3.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4
     ports:
-      - '26407:22'
+      - '26408:22'
   erlang-ssh-client-automated-27.3.4.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.1
     ports:
-      - '26408:22'
+      - '26409:22'
   erlang-ssh-client-automated-27.3.4.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.2
     ports:
-      - '26409:22'
+      - '26410:22'
   erlang-ssh-client-automated-27.3.4.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.3
     ports:
-      - '26410:22'
+      - '26411:22'
   erlang-ssh-client-automated-27.3.4.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.6
     ports:
-      - '26411:22'
+      - '26412:22'
   erlang-ssh-client-automated-27.3.4.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.8
     ports:
-      - '26412:22'
+      - '26413:22'
   erlang-ssh-client-automated-27.3.4.9:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.9
     ports:
-      - '26413:22'
+      - '26414:22'
   erlang-ssh-client-automated-27.3.4.10:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.10
     ports:
-      - '26414:22'
+      - '26415:22'
   erlang-ssh-client-automated-27.3.4.11:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.11
     ports:
-      - '26415:22'
+      - '26416:22'
   erlang-ssh-client-automated-27.3.4.12:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.12
     ports:
-      - '26416:22'
+      - '26417:22'
   erlang-ssh-client-automated-27.3.4.13:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.13
     ports:
-      - '26417:22'
+      - '26418:22'
   erlang-ssh-client-automated-27.3.4.14:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.14
     ports:
-      - '26418:22'
+      - '26419:22'
   erlang-ssh-client-automated-27.3.4.15:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.15
     ports:
-      - '26419:22'
+      - '26420:22'
   erlang-ssh-client-automated-27.3.4.16:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.16
     ports:
-      - '26420:22'
+      - '26421:22'
   erlang-ssh-client-automated-27.3.4.17:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.17
     ports:
-      - '26421:22'
+      - '26422:22'
   erlang-ssh-client-automated-27.3.4.18:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.18
     ports:
-      - '26422:22'
+      - '26423:22'
   erlang-ssh-client-automated-27.3.4.19:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-27.3.4.19
     ports:
-      - '26423:22'
+      - '26424:22'
   erlang-ssh-client-automated-28:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28
     ports:
-      - '26424:22'
+      - '26425:22'
   erlang-ssh-client-automated-28.0.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.0.1
     ports:
-      - '26425:22'
+      - '26426:22'
   erlang-ssh-client-automated-28.0.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.0.2
     ports:
-      - '26426:22'
+      - '26427:22'
   erlang-ssh-client-automated-28.0.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.0.4
     ports:
-      - '26427:22'
+      - '26428:22'
   erlang-ssh-client-automated-28.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.1
     ports:
-      - '26428:22'
+      - '26429:22'
   erlang-ssh-client-automated-28.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.2
     ports:
-      - '26429:22'
+      - '26430:22'
   erlang-ssh-client-automated-28.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.3
     ports:
-      - '26430:22'
+      - '26431:22'
   erlang-ssh-client-automated-28.3.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.3.1
     ports:
-      - '26431:22'
+      - '26432:22'
   erlang-ssh-client-automated-28.3.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.3.2
     ports:
-      - '26432:22'
+      - '26433:22'
   erlang-ssh-client-automated-28.3.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.3.3
     ports:
-      - '26433:22'
+      - '26434:22'
   erlang-ssh-client-automated-28.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.4
     ports:
-      - '26434:22'
+      - '26435:22'
   erlang-ssh-client-automated-28.4.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.4.1
     ports:
-      - '26435:22'
+      - '26436:22'
   erlang-ssh-client-automated-28.4.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.4.2
     ports:
-      - '26436:22'
+      - '26437:22'
   erlang-ssh-client-automated-28.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5
     ports:
-      - '26437:22'
+      - '26438:22'
   erlang-ssh-client-automated-28.5.0.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.1
     ports:
-      - '26438:22'
+      - '26439:22'
   erlang-ssh-client-automated-28.5.0.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.2
     ports:
-      - '26439:22'
+      - '26440:22'
   erlang-ssh-client-automated-28.5.0.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.3
     ports:
-      - '26440:22'
+      - '26441:22'
   erlang-ssh-client-automated-28.5.0.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.4
     ports:
-      - '26441:22'
+      - '26442:22'
   erlang-ssh-client-automated-28.5.0.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.5
     ports:
-      - '26442:22'
+      - '26443:22'
   erlang-ssh-client-automated-28.5.0.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.6
     ports:
-      - '26443:22'
+      - '26444:22'
   erlang-ssh-client-automated-28.5.0.7:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.7
     ports:
-      - '26444:22'
+      - '26445:22'
   erlang-ssh-client-automated-28.5.0.8:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-28.5.0.8
     ports:
-      - '26445:22'
+      - '26446:22'
   erlang-ssh-client-automated-29:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29
     ports:
-      - '26446:22'
+      - '26447:22'
   erlang-ssh-client-automated-29.0.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.1
     ports:
-      - '26447:22'
+      - '26448:22'
   erlang-ssh-client-automated-29.0.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.2
     ports:
-      - '26448:22'
+      - '26449:22'
   erlang-ssh-client-automated-29.0.3:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.3
     ports:
-      - '26449:22'
+      - '26450:22'
   erlang-ssh-client-automated-29.0.4:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.4
     ports:
-      - '26450:22'
+      - '26451:22'
   erlang-ssh-client-automated-29.0.5:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.5
     ports:
-      - '26451:22'
+      - '26452:22'
   erlang-ssh-client-automated-29.0.6:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.0.6
     ports:
-      - '26452:22'
+      - '26453:22'
   erlang-ssh-client-automated-29.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.1
     ports:
-      - '26453:22'
+      - '26454:22'
   erlang-ssh-client-automated-29.1.1:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.1.1
     ports:
-      - '26454:22'
+      - '26455:22'
   erlang-ssh-client-automated-29.1.2:
     extends:
       file: images/erlang-ssh/compose.yml
       service: erlang-ssh-client-automated-29.1.2
     ports:
-      - '26455:22'
+      - '26456:22'
+  erlang-ssh-client-automated-29.1.3:
+    extends:
+      file: images/erlang-ssh/compose.yml
+      service: erlang-ssh-client-automated-29.1.3
+    ports:
+      - '26457:22'
   go-crypto-ssh-server-0.49.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
@@ -4979,72 +4999,82 @@ services:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-0.58.0
+  go-crypto-ssh-client-0.59.0:
+    extends:
+      file: images/go-crypto-ssh/compose.yml
+      service: go-crypto-ssh-client-0.59.0
   go-crypto-ssh-client-automated-0.43.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.43.0
     ports:
-      - '27020:22'
+      - '27021:22'
   go-crypto-ssh-client-automated-0.49.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.49.0
     ports:
-      - '27021:22'
+      - '27022:22'
   go-crypto-ssh-client-automated-0.50.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.50.0
     ports:
-      - '27022:22'
+      - '27023:22'
   go-crypto-ssh-client-automated-0.51.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.51.0
     ports:
-      - '27023:22'
+      - '27024:22'
   go-crypto-ssh-client-automated-0.52.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.52.0
     ports:
-      - '27024:22'
+      - '27025:22'
   go-crypto-ssh-client-automated-0.53.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.53.0
     ports:
-      - '27025:22'
+      - '27026:22'
   go-crypto-ssh-client-automated-0.54.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.54.0
     ports:
-      - '27026:22'
+      - '27027:22'
   go-crypto-ssh-client-automated-0.55.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.55.0
     ports:
-      - '27027:22'
+      - '27028:22'
   go-crypto-ssh-client-automated-0.56.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.56.0
     ports:
-      - '27028:22'
+      - '27029:22'
   go-crypto-ssh-client-automated-0.57.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.57.0
     ports:
-      - '27029:22'
+      - '27030:22'
   go-crypto-ssh-client-automated-0.58.0:
     extends:
       file: images/go-crypto-ssh/compose.yml
       service: go-crypto-ssh-client-automated-0.58.0
     ports:
-      - '27030:22'
+      - '27031:22'
+  go-crypto-ssh-client-automated-0.59.0:
+    extends:
+      file: images/go-crypto-ssh/compose.yml
+      service: go-crypto-ssh-client-automated-0.59.0
+    ports:
+      - '27032:22'
   jsch-client-automated-2.28.8:
     extends:
       file: images/jsch/compose.yml
@@ -6169,180 +6199,190 @@ services:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-10.6p1
+  openssh-client-10.6p2:
+    extends:
+      file: images/openssh/compose.yml
+      service: openssh-client-10.6p2
   openssh-client-automated-8.0p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.0p1
     ports:
-      - '37058:22'
+      - '37059:22'
   openssh-client-automated-8.1p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.1p1
     ports:
-      - '37059:22'
+      - '37060:22'
   openssh-client-automated-8.2p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.2p1
     ports:
-      - '37060:22'
+      - '37061:22'
   openssh-client-automated-8.3p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.3p1
     ports:
-      - '37061:22'
+      - '37062:22'
   openssh-client-automated-8.4p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.4p1
     ports:
-      - '37062:22'
+      - '37063:22'
   openssh-client-automated-8.5p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.5p1
     ports:
-      - '37063:22'
+      - '37064:22'
   openssh-client-automated-8.6p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.6p1
     ports:
-      - '37064:22'
+      - '37065:22'
   openssh-client-automated-8.7p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.7p1
     ports:
-      - '37065:22'
+      - '37066:22'
   openssh-client-automated-8.8p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.8p1
     ports:
-      - '37066:22'
+      - '37067:22'
   openssh-client-automated-8.9p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-8.9p1
     ports:
-      - '37067:22'
+      - '37068:22'
   openssh-client-automated-9.0p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.0p1
     ports:
-      - '37068:22'
+      - '37069:22'
   openssh-client-automated-9.1p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.1p1
     ports:
-      - '37069:22'
+      - '37070:22'
   openssh-client-automated-9.2p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.2p1
     ports:
-      - '37070:22'
+      - '37071:22'
   openssh-client-automated-9.3p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.3p1
     ports:
-      - '37071:22'
+      - '37072:22'
   openssh-client-automated-9.4p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.4p1
     ports:
-      - '37072:22'
+      - '37073:22'
   openssh-client-automated-9.5p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.5p1
     ports:
-      - '37073:22'
+      - '37074:22'
   openssh-client-automated-9.6p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.6p1
     ports:
-      - '37074:22'
+      - '37075:22'
   openssh-client-automated-9.7p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.7p1
     ports:
-      - '37075:22'
+      - '37076:22'
   openssh-client-automated-9.8p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.8p1
     ports:
-      - '37076:22'
+      - '37077:22'
   openssh-client-automated-9.9p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.9p1
     ports:
-      - '37077:22'
+      - '37078:22'
   openssh-client-automated-9.9p2:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-9.9p2
     ports:
-      - '37078:22'
+      - '37079:22'
   openssh-client-automated-10.0p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.0p1
     ports:
-      - '37079:22'
+      - '37080:22'
   openssh-client-automated-10.0p2:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.0p2
     ports:
-      - '37080:22'
+      - '37081:22'
   openssh-client-automated-10.1p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.1p1
     ports:
-      - '37081:22'
+      - '37082:22'
   openssh-client-automated-10.2p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.2p1
     ports:
-      - '37082:22'
+      - '37083:22'
   openssh-client-automated-10.3p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.3p1
     ports:
-      - '37083:22'
+      - '37084:22'
   openssh-client-automated-10.4p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.4p1
     ports:
-      - '37084:22'
+      - '37085:22'
   openssh-client-automated-10.5p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.5p1
     ports:
-      - '37085:22'
+      - '37086:22'
   openssh-client-automated-10.6p1:
     extends:
       file: images/openssh/compose.yml
       service: openssh-client-automated-10.6p1
     ports:
-      - '37086:22'
+      - '37087:22'
+  openssh-client-automated-10.6p2:
+    extends:
+      file: images/openssh/compose.yml
+      service: openssh-client-automated-10.6p2
+    ports:
+      - '37088:22'
   paramiko-client-2.5.0:
     extends:
       file: images/paramiko/compose.yml
@@ -7503,168 +7543,178 @@ services:
     extends:
       file: images/russh/compose.yml
       service: russh-client-0.65.1
+  russh-client-0.65.4:
+    extends:
+      file: images/russh/compose.yml
+      service: russh-client-0.65.4
   russh-client-automated-0.50.1:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.50.1
     ports:
-      - '42108:22'
+      - '42109:22'
   russh-client-automated-0.50.2:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.50.2
     ports:
-      - '42109:22'
+      - '42110:22'
   russh-client-automated-0.50.3:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.50.3
     ports:
-      - '42110:22'
+      - '42111:22'
   russh-client-automated-0.50.4:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.50.4
     ports:
-      - '42111:22'
+      - '42112:22'
   russh-client-automated-0.51.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.51.0
     ports:
-      - '42112:22'
+      - '42113:22'
   russh-client-automated-0.51.1:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.51.1
     ports:
-      - '42113:22'
+      - '42114:22'
   russh-client-automated-0.52.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.52.0
     ports:
-      - '42114:22'
+      - '42115:22'
   russh-client-automated-0.52.1:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.52.1
     ports:
-      - '42115:22'
+      - '42116:22'
   russh-client-automated-0.53.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.53.0
     ports:
-      - '42116:22'
+      - '42117:22'
   russh-client-automated-0.54.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.0
     ports:
-      - '42117:22'
+      - '42118:22'
   russh-client-automated-0.54.1:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.1
     ports:
-      - '42118:22'
+      - '42119:22'
   russh-client-automated-0.54.2:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.2
     ports:
-      - '42119:22'
+      - '42120:22'
   russh-client-automated-0.54.3:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.3
     ports:
-      - '42120:22'
+      - '42121:22'
   russh-client-automated-0.54.4:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.4
     ports:
-      - '42121:22'
+      - '42122:22'
   russh-client-automated-0.54.5:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.54.5
     ports:
-      - '42122:22'
+      - '42123:22'
   russh-client-automated-0.55.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.55.0
     ports:
-      - '42123:22'
+      - '42124:22'
   russh-client-automated-0.60.2:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.60.2
     ports:
-      - '42124:22'
+      - '42125:22'
   russh-client-automated-0.60.3:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.60.3
     ports:
-      - '42125:22'
+      - '42126:22'
   russh-client-automated-0.61.2:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.61.2
     ports:
-      - '42126:22'
+      - '42127:22'
   russh-client-automated-0.62.0:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.0
     ports:
-      - '42127:22'
+      - '42128:22'
   russh-client-automated-0.62.1:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.1
     ports:
-      - '42128:22'
+      - '42129:22'
   russh-client-automated-0.62.2:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.2
     ports:
-      - '42129:22'
+      - '42130:22'
   russh-client-automated-0.62.3:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.3
     ports:
-      - '42130:22'
+      - '42131:22'
   russh-client-automated-0.62.4:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.4
     ports:
-      - '42131:22'
+      - '42132:22'
   russh-client-automated-0.62.5:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.5
     ports:
-      - '42132:22'
+      - '42133:22'
   russh-client-automated-0.62.6:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.6
     ports:
-      - '42133:22'
+      - '42134:22'
   russh-client-automated-0.62.7:
     extends:
       file: images/russh/compose.yml
       service: russh-client-automated-0.62.7
     ports:
-      - '42134:22'
+      - '42135:22'
+  russh-client-automated-0.65.4:
+    extends:
+      file: images/russh/compose.yml
+      service: russh-client-automated-0.65.4
+    ports:
+      - '42136:22'
   ssh-net-client-2020.0.1:
     extends:
       file: images/ssh-net/compose.yml
@@ -7705,18 +7755,22 @@ services:
     extends:
       file: images/ssh-net/compose.yml
       service: ssh-net-client-2026.0.0
+  ssh-net-client-2026.0.1:
+    extends:
+      file: images/ssh-net/compose.yml
+      service: ssh-net-client-2026.0.1
   ssh-net-client-automated-2026.0.0:
     extends:
       file: images/ssh-net/compose.yml
       service: ssh-net-client-automated-2026.0.0
     ports:
-      - '43010:22'
+      - '43011:22'
   ssh-net-client-automated-2026.0.1:
     extends:
       file: images/ssh-net/compose.yml
       service: ssh-net-client-automated-2026.0.1
     ports:
-      - '43011:22'
+      - '43012:22'
   sshd-lite-server-1.2.0:
     extends:
       file: images/sshd-lite/compose.yml

@@ -809,6 +809,14 @@ services:
       args:
         VERSION: "0.65.1"
     profiles: [client]
+  russh-client-0.65.4:
+    image: rub-nds/russh-client:0.65.4
+    build:
+      context: .
+      target: russh-client
+      args:
+        VERSION: "0.65.4"
+    profiles: [client]
   russh-client-automated-0.50.1:
     image: rub-nds/russh-client-automated:0.50.1
     build:
@@ -1024,4 +1032,13 @@ services:
       target: russh-client-automated
       args:
         VERSION: "0.62.7"
+    profiles: [client-automated]
+  russh-client-automated-0.65.4:
+    image: rub-nds/russh-client-automated:0.65.4
+    build:
+      context: .
+      target: russh-client-automated
+      args:
+        VERSION: "0.65.4"
+        PATCH: "password-client-0.65.patch"
     profiles: [client-automated]

@@ -149,6 +149,14 @@ services:
       args:
         VERSION: "0.58.0"
     profiles: [client]
+  go-crypto-ssh-client-0.59.0:
+    image: rub-nds/go-crypto-ssh-client:0.59.0
+    build:
+      context: .
+      target: go-crypto-ssh-client
+      args:
+        VERSION: "0.59.0"
+    profiles: [client]
   go-crypto-ssh-client-automated-0.43.0:
     image: rub-nds/go-crypto-ssh-client-automated:0.43.0
     build:
@@ -236,4 +244,12 @@ services:
       target: go-crypto-ssh-client-automated
       args:
         VERSION: "0.58.0"
+    profiles: [client-automated]
+  go-crypto-ssh-client-automated-0.59.0:
+    image: rub-nds/go-crypto-ssh-client-automated:0.59.0
+    build:
+      context: .
+      target: go-crypto-ssh-client-automated
+      args:
+        VERSION: "0.59.0"
     profiles: [client-automated]

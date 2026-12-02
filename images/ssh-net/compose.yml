@@ -79,6 +79,14 @@ services:
       args:
         VERSION: "2026.0.0"
     profiles: [client]
+  ssh-net-client-2026.0.1:
+    image: rub-nds/ssh-net-client:2026.0.1
+    build:
+      context: .
+      target: ssh-net-client
+      args:
+        VERSION: "2026.0.1"
+    profiles: [client]
   ssh-net-client-automated-2026.0.0:
     image: rub-nds/ssh-net-client-automated:2026.0.0
     build:
