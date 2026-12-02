@@ -56,7 +56,13 @@ def configure_host_keys(client):
 @click.option(
     "-e", "--error", is_flag=True, show_default=True, default=False, help="print error"
 )
-def client_start(host, port, username, password, command, output, error):
+@click.option(
+    "--password-only",
+    is_flag=True,
+    default=False,
+    help="authenticate with the password only: no keys from ~/.ssh, no agent (the automated client)",
+)
+def client_start(host, port, username, password, command, output, error, password_only):
     if output:
         print("init Client")
     client = paramiko.SSHClient()
@@ -75,7 +81,15 @@ def client_start(host, port, username, password, command, output, error):
         + password
         + "]"
     )
-    client.connect(host, port=port, username=username, password=password)
+    # paramiko also tries keys from ~/.ssh and an agent by default (look_for_keys, allow_agent)
+    client.connect(
+        host,
+        port=port,
+        username=username,
+        password=password,
+        look_for_keys=not password_only,
+        allow_agent=not password_only,
+    )
 
     if output:
         print("start command")

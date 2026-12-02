@@ -4,9 +4,9 @@
     "capabilities": {
         "server": false,
         "client": true,
-        "automatedClient": false
+        "automatedClient": true
     },
-    "multistage": false,
+    "multistage": true,
     "clientVersions": [
         "2.5.0",
         "2.5.1",

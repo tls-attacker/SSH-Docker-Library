@@ -6491,6 +6491,228 @@ services:
     extends:
       file: images/paramiko/compose.yml
       service: paramiko-client-5.1.0
+  paramiko-client-automated-2.5.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.5.0
+    ports:
+      - '38037:22'
+  paramiko-client-automated-2.5.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.5.1
+    ports:
+      - '38038:22'
+  paramiko-client-automated-2.6.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.6.0
+    ports:
+      - '38039:22'
+  paramiko-client-automated-2.7.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.7.0
+    ports:
+      - '38040:22'
+  paramiko-client-automated-2.7.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.7.1
+    ports:
+      - '38041:22'
+  paramiko-client-automated-2.7.2:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.7.2
+    ports:
+      - '38042:22'
+  paramiko-client-automated-2.8.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.8.0
+    ports:
+      - '38043:22'
+  paramiko-client-automated-2.8.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.8.1
+    ports:
+      - '38044:22'
+  paramiko-client-automated-2.9.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.0
+    ports:
+      - '38045:22'
+  paramiko-client-automated-2.9.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.1
+    ports:
+      - '38046:22'
+  paramiko-client-automated-2.9.2:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.2
+    ports:
+      - '38047:22'
+  paramiko-client-automated-2.9.3:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.3
+    ports:
+      - '38048:22'
+  paramiko-client-automated-2.9.4:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.4
+    ports:
+      - '38049:22'
+  paramiko-client-automated-2.9.5:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.9.5
+    ports:
+      - '38050:22'
+  paramiko-client-automated-2.10.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.0
+    ports:
+      - '38051:22'
+  paramiko-client-automated-2.10.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.1
+    ports:
+      - '38052:22'
+  paramiko-client-automated-2.10.2:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.2
+    ports:
+      - '38053:22'
+  paramiko-client-automated-2.10.3:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.3
+    ports:
+      - '38054:22'
+  paramiko-client-automated-2.10.4:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.4
+    ports:
+      - '38055:22'
+  paramiko-client-automated-2.10.5:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.10.5
+    ports:
+      - '38056:22'
+  paramiko-client-automated-2.11.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.11.0
+    ports:
+      - '38057:22'
+  paramiko-client-automated-2.11.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.11.1
+    ports:
+      - '38058:22'
+  paramiko-client-automated-2.12.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-2.12.0
+    ports:
+      - '38059:22'
+  paramiko-client-automated-3.0.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.0.0
+    ports:
+      - '38060:22'
+  paramiko-client-automated-3.1.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.1.0
+    ports:
+      - '38061:22'
+  paramiko-client-automated-3.2.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.2.0
+    ports:
+      - '38062:22'
+  paramiko-client-automated-3.3.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.3.0
+    ports:
+      - '38063:22'
+  paramiko-client-automated-3.3.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.3.1
+    ports:
+      - '38064:22'
+  paramiko-client-automated-3.3.2:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.3.2
+    ports:
+      - '38065:22'
+  paramiko-client-automated-3.4.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.4.0
+    ports:
+      - '38066:22'
+  paramiko-client-automated-3.4.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.4.1
+    ports:
+      - '38067:22'
+  paramiko-client-automated-3.5.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.5.0
+    ports:
+      - '38068:22'
+  paramiko-client-automated-3.5.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-3.5.1
+    ports:
+      - '38069:22'
+  paramiko-client-automated-4.0.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-4.0.0
+    ports:
+      - '38070:22'
+  paramiko-client-automated-5.0.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-5.0.0
+    ports:
+      - '38071:22'
+  paramiko-client-automated-5.0.1:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-5.0.1
+    ports:
+      - '38072:22'
+  paramiko-client-automated-5.1.0:
+    extends:
+      file: images/paramiko/compose.yml
+      service: paramiko-client-automated-5.1.0
+    ports:
+      - '38073:22'
   phpseclib-client-3.0.53:
     extends:
       file: images/phpseclib/compose.yml
