@@ -5,7 +5,7 @@ eight new implementations added. Everything follows the library's own
 conventions, so it regenerates with `tools/generate_compose_config.py` and is
 upstream-able as-is.
 
-## 1. Version bumps — 232 new entries
+## 1. Version bumps — 231 new entries
 
 | family | was | now | added |
 |---|---|---|---|
@@ -17,7 +17,7 @@ upstream-able as-is.
 | paramiko | 2.11.0 | 5.1.0 | 16 |
 | russh | 0.51.1 | 0.65.1 | 40 |
 | wolfssh | 1.4.14 | 1.6.0 | 10 |
-| tinyssh | 20250501 | 20261101 | 7 |
+| tinyssh | 20250501 | 20261101 | 6 |
 | sshd-lite | 1.6.0 | 1.55.4 | 68 |
 | erlang-ssh | 27.3.0.0 | 29.1.2 | 51 |
 | putty | 0.79 | 0.85 | 6 |
