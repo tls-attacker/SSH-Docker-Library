@@ -35,7 +35,12 @@ RUN if [ "${WITH_NONE_CIPHER}" -ne 0 ] ; then \
     fi
 
 WORKDIR "/src/openssh-${VERSION}"
-RUN ./configure CFLAGS="-DDEBUG_KEX=1 -DDEBUG_KEXDH=1 -DDEBUG_KEXECDH=1" --prefix /install && \
+# If `DEBUG_KEX` is not zero, OpenSSH prints its whole key exchange (keys, shared secret) to stderr, one character
+# per write. The client learning images build without it (build-client-learning-images.sh): it does not change the
+# protocol, but under the learner's observer (strace) those thousands of writes delay the client's answers.
+ARG DEBUG_KEX=1
+RUN if [ "${DEBUG_KEX}" -ne 0 ]; then cflags="-DDEBUG_KEX=1 -DDEBUG_KEXDH=1 -DDEBUG_KEXECDH=1"; else cflags=""; fi && \
+    ./configure CFLAGS="${cflags}" --prefix /install && \
     make -j "$(nproc)" && \
     make install-files install-sysconf host-key
 
