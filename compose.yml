@@ -7465,6 +7465,18 @@ services:
     extends:
       file: images/ssh-net/compose.yml
       service: ssh-net-client-2026.0.0
+  ssh-net-client-automated-2026.0.0:
+    extends:
+      file: images/ssh-net/compose.yml
+      service: ssh-net-client-automated-2026.0.0
+    ports:
+      - '41010:22'
+  ssh-net-client-automated-2026.0.1:
+    extends:
+      file: images/ssh-net/compose.yml
+      service: ssh-net-client-automated-2026.0.1
+    ports:
+      - '41011:22'
   sshd-lite-server-1.2.0:
     extends:
       file: images/sshd-lite/compose.yml
