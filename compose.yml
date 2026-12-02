@@ -53,6 +53,18 @@ services:
       service: apache-sshd-server-2.18.0
     ports:
       - '22008:22'
+  apache-sshd-client-automated-2.20.0:
+    extends:
+      file: images/apache-sshd/compose.yml
+      service: apache-sshd-client-automated-2.20.0
+    ports:
+      - '22009:22'
+  apache-sshd-client-automated-2.20.1:
+    extends:
+      file: images/apache-sshd/compose.yml
+      service: apache-sshd-client-automated-2.20.1
+    ports:
+      - '22010:22'
   asyncssh-server-1.10.0:
     extends:
       file: images/asyncssh/compose.yml

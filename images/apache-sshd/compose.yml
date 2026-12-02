@@ -62,3 +62,19 @@ services:
       target: apache-sshd-server
       args:
         VERSION: "2.18.0"
+  apache-sshd-client-automated-2.20.0:
+    image: rub-nds/apache-sshd-client-automated:2.20.0
+    build:
+      context: .
+      target: apache-sshd-client-automated
+      args:
+        VERSION: "2.20.0"
+    profiles: [client-automated]
+  apache-sshd-client-automated-2.20.1:
+    image: rub-nds/apache-sshd-client-automated:2.20.1
+    build:
+      context: .
+      target: apache-sshd-client-automated
+      args:
+        VERSION: "2.20.1"
+    profiles: [client-automated]
