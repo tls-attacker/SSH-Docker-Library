@@ -8257,294 +8257,300 @@ services:
       service: swift-nio-ssh-client-automated-0.15.3
     ports:
       - '45001:22'
+  termius-client-automated-10.4.1:
+    extends:
+      file: images/termius/compose.yml
+      service: termius-client-automated-10.4.1
+    ports:
+      - '46000:22'
   tinyssh-server-20150801:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20150801
     ports:
-      - '46000:22'
+      - '47000:22'
   tinyssh-server-20151001:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20151001
     ports:
-      - '46001:22'
+      - '47001:22'
   tinyssh-server-20160201:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160201
     ports:
-      - '46002:22'
+      - '47002:22'
   tinyssh-server-20160318:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160318
     ports:
-      - '46003:22'
+      - '47003:22'
   tinyssh-server-20160720:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160720
     ports:
-      - '46004:22'
+      - '47004:22'
   tinyssh-server-20160726:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160726
     ports:
-      - '46005:22'
+      - '47005:22'
   tinyssh-server-20160727:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160727
     ports:
-      - '46006:22'
+      - '47006:22'
   tinyssh-server-20160809:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160809
     ports:
-      - '46007:22'
+      - '47007:22'
   tinyssh-server-20160811:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160811
     ports:
-      - '46008:22'
+      - '47008:22'
   tinyssh-server-20160812:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20160812
     ports:
-      - '46009:22'
+      - '47009:22'
   tinyssh-server-20161001:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20161001
     ports:
-      - '46010:22'
+      - '47010:22'
   tinyssh-server-20161101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20161101
     ports:
-      - '46011:22'
+      - '47011:22'
   tinyssh-server-20180101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20180101
     ports:
-      - '46012:22'
+      - '47012:22'
   tinyssh-server-20180110:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20180110
     ports:
-      - '46013:22'
+      - '47013:22'
   tinyssh-server-20180201:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20180201
     ports:
-      - '46014:22'
+      - '47014:22'
   tinyssh-server-20181206:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20181206
     ports:
-      - '46015:22'
+      - '47015:22'
   tinyssh-server-20190101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20190101
     ports:
-      - '46016:22'
+      - '47016:22'
   tinyssh-server-20210319:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20210319
     ports:
-      - '46017:22'
+      - '47017:22'
   tinyssh-server-20210601:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20210601
     ports:
-      - '46018:22'
+      - '47018:22'
   tinyssh-server-20220101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20220101
     ports:
-      - '46019:22'
+      - '47019:22'
   tinyssh-server-20220222:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20220222
     ports:
-      - '46020:22'
+      - '47020:22'
   tinyssh-server-20220305:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20220305
     ports:
-      - '46021:22'
+      - '47021:22'
   tinyssh-server-20220311:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20220311
     ports:
-      - '46022:22'
+      - '47022:22'
   tinyssh-server-20220801:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20220801
     ports:
-      - '46023:22'
+      - '47023:22'
   tinyssh-server-20230101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20230101
     ports:
-      - '46024:22'
+      - '47024:22'
   tinyssh-server-20240101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20240101
     ports:
-      - '46025:22'
+      - '47025:22'
   tinyssh-server-20241111:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20241111
     ports:
-      - '46026:22'
+      - '47026:22'
   tinyssh-server-20241201:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20241201
     ports:
-      - '46027:22'
+      - '47027:22'
   tinyssh-server-20250126:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20250126
     ports:
-      - '46028:22'
+      - '47028:22'
   tinyssh-server-20250201:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20250201
     ports:
-      - '46029:22'
+      - '47029:22'
   tinyssh-server-20250411:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20250411
     ports:
-      - '46030:22'
+      - '47030:22'
   tinyssh-server-20250501:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20250501
     ports:
-      - '46031:22'
+      - '47031:22'
   tinyssh-server-20260301:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20260301
     ports:
-      - '46032:22'
+      - '47032:22'
   tinyssh-server-20260401:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20260401
     ports:
-      - '46033:22'
+      - '47033:22'
   tinyssh-server-20260601:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20260601
     ports:
-      - '46034:22'
+      - '47034:22'
   tinyssh-server-20260906:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20260906
     ports:
-      - '46035:22'
+      - '47035:22'
   tinyssh-server-20261001:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20261001
     ports:
-      - '46036:22'
+      - '47036:22'
   tinyssh-server-20261101:
     extends:
       file: images/tinyssh/compose.yml
       service: tinyssh-server-20261101
     ports:
-      - '46037:22'
+      - '47037:22'
   twisted-conch-server-22.10.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-22.10.0
     ports:
-      - '47000:22'
+      - '48000:22'
   twisted-conch-server-23.8.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-23.8.0
     ports:
-      - '47001:22'
+      - '48001:22'
   twisted-conch-server-23.10.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-23.10.0
     ports:
-      - '47002:22'
+      - '48002:22'
   twisted-conch-server-24.3.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-24.3.0
     ports:
-      - '47003:22'
+      - '48003:22'
   twisted-conch-server-24.7.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-24.7.0
     ports:
-      - '47004:22'
+      - '48004:22'
   twisted-conch-server-24.10.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-24.10.0
     ports:
-      - '47005:22'
+      - '48005:22'
   twisted-conch-server-24.11.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-24.11.0
     ports:
-      - '47006:22'
+      - '48006:22'
   twisted-conch-server-25.5.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-25.5.0
     ports:
-      - '47007:22'
+      - '48007:22'
   twisted-conch-server-26.4.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-26.4.0
     ports:
-      - '47008:22'
+      - '48008:22'
   twisted-conch-server-26.10.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-server-26.10.0
     ports:
-      - '47009:22'
+      - '48009:22'
   twisted-conch-client-22.10.0:
     extends:
       file: images/twisted-conch/compose.yml
@@ -8590,109 +8596,109 @@ services:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-client-automated-26.4.0
     ports:
-      - '47020:22'
+      - '48020:22'
   twisted-conch-client-automated-26.10.0:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-client-automated-26.10.0
     ports:
-      - '47021:22'
+      - '48021:22'
   wolfssh-server-1.4.8:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.8
     ports:
-      - '48000:22'
+      - '49000:22'
   wolfssh-server-1.4.10:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.10
     ports:
-      - '48001:22'
+      - '49001:22'
   wolfssh-server-1.4.11:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.11
     ports:
-      - '48002:22'
+      - '49002:22'
   wolfssh-server-1.4.12:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.12
     ports:
-      - '48003:22'
+      - '49003:22'
   wolfssh-server-1.4.13:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.13
     ports:
-      - '48004:22'
+      - '49004:22'
   wolfssh-server-1.4.14:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.14
     ports:
-      - '48005:22'
+      - '49005:22'
   wolfssh-server-1.4.15:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.15
     ports:
-      - '48006:22'
+      - '49006:22'
   wolfssh-server-1.4.16:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.16
     ports:
-      - '48007:22'
+      - '49007:22'
   wolfssh-server-1.4.17:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.17
     ports:
-      - '48008:22'
+      - '49008:22'
   wolfssh-server-1.4.18:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.18
     ports:
-      - '48009:22'
+      - '49009:22'
   wolfssh-server-1.4.19:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.19
     ports:
-      - '48010:22'
+      - '49010:22'
   wolfssh-server-1.4.20:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.20
     ports:
-      - '48011:22'
+      - '49011:22'
   wolfssh-server-1.4.21:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.21
     ports:
-      - '48012:22'
+      - '49012:22'
   wolfssh-server-1.4.22:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.4.22
     ports:
-      - '48013:22'
+      - '49013:22'
   wolfssh-server-1.5.0:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.5.0
     ports:
-      - '48014:22'
+      - '49014:22'
   wolfssh-server-1.6.0:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-server-1.6.0
     ports:
-      - '48015:22'
+      - '49015:22'
   wolfssh-client-1.4.8:
     extends:
       file: images/wolfssh/compose.yml
@@ -8762,94 +8768,94 @@ services:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.8
     ports:
-      - '48032:22'
+      - '49032:22'
   wolfssh-client-automated-1.4.10:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.10
     ports:
-      - '48033:22'
+      - '49033:22'
   wolfssh-client-automated-1.4.11:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.11
     ports:
-      - '48034:22'
+      - '49034:22'
   wolfssh-client-automated-1.4.12:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.12
     ports:
-      - '48035:22'
+      - '49035:22'
   wolfssh-client-automated-1.4.13:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.13
     ports:
-      - '48036:22'
+      - '49036:22'
   wolfssh-client-automated-1.4.14:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.14
     ports:
-      - '48037:22'
+      - '49037:22'
   wolfssh-client-automated-1.4.15:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.15
     ports:
-      - '48038:22'
+      - '49038:22'
   wolfssh-client-automated-1.4.16:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.16
     ports:
-      - '48039:22'
+      - '49039:22'
   wolfssh-client-automated-1.4.17:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.17
     ports:
-      - '48040:22'
+      - '49040:22'
   wolfssh-client-automated-1.4.18:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.18
     ports:
-      - '48041:22'
+      - '49041:22'
   wolfssh-client-automated-1.4.19:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.19
     ports:
-      - '48042:22'
+      - '49042:22'
   wolfssh-client-automated-1.4.20:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.20
     ports:
-      - '48043:22'
+      - '49043:22'
   wolfssh-client-automated-1.4.21:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.21
     ports:
-      - '48044:22'
+      - '49044:22'
   wolfssh-client-automated-1.4.22:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.4.22
     ports:
-      - '48045:22'
+      - '49045:22'
   wolfssh-client-automated-1.5.0:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.5.0
     ports:
-      - '48046:22'
+      - '49046:22'
   wolfssh-client-automated-1.6.0:
     extends:
       file: images/wolfssh/compose.yml
       service: wolfssh-client-automated-1.6.0
     ports:
-      - '48047:22'
+      - '49047:22'

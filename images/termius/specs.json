@@ -1,0 +1,13 @@
+{
+    "name": "termius",
+    "url": "https://termius.com/",
+    "capabilities": {
+        "server": false,
+        "client": false,
+        "automatedClient": true
+    },
+    "multistage": true,
+    "automatedClientVersions": [
+        "10.4.1"
+    ]
+}

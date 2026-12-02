@@ -1,0 +1,9 @@
+services:
+  termius-client-automated-10.4.1:
+    image: rub-nds/termius-client-automated:10.4.1
+    build:
+      context: .
+      target: termius-client-automated
+      args:
+        VERSION: "10.4.1"
+    profiles: [client-automated]
