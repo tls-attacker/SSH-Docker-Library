@@ -8297,6 +8297,18 @@ services:
     extends:
       file: images/twisted-conch/compose.yml
       service: twisted-conch-client-26.10.0
+  twisted-conch-client-automated-26.4.0:
+    extends:
+      file: images/twisted-conch/compose.yml
+      service: twisted-conch-client-automated-26.4.0
+    ports:
+      - '46020:22'
+  twisted-conch-client-automated-26.10.0:
+    extends:
+      file: images/twisted-conch/compose.yml
+      service: twisted-conch-client-automated-26.10.0
+    ports:
+      - '46021:22'
   wolfssh-server-1.4.8:
     extends:
       file: images/wolfssh/compose.yml

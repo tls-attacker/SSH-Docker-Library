@@ -149,3 +149,19 @@ services:
       args:
         VERSION: "26.10.0"
     profiles: [client]
+  twisted-conch-client-automated-26.4.0:
+    image: rub-nds/twisted-conch-client-automated:26.4.0
+    build:
+      context: .
+      target: twisted-conch-client-automated
+      args:
+        VERSION: "26.4.0"
+    profiles: [client-automated]
+  twisted-conch-client-automated-26.10.0:
+    image: rub-nds/twisted-conch-client-automated:26.10.0
+    build:
+      context: .
+      target: twisted-conch-client-automated
+      args:
+        VERSION: "26.10.0"
+    profiles: [client-automated]
