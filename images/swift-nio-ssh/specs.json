@@ -1,0 +1,14 @@
+{
+    "name": "swift-nio-ssh",
+    "url": "https://github.com/apple/swift-nio-ssh",
+    "capabilities": {
+        "server": false,
+        "client": false,
+        "automatedClient": true
+    },
+    "multistage": true,
+    "automatedClientVersions": [
+        "0.15.1",
+        "0.15.3"
+    ]
+}
