@@ -213,6 +213,11 @@ password script for every version with `--password-only` (no keys from `~/.ssh`,
 - The driver watches Termius' TCP connection to `host:port` (in `/proc`) and exits once it is closed: 0 if there was
   one, 1 otherwise. The command argument is ignored, the terminal only renders to a canvas. `TERMIUS_TIMEOUT`
   (seconds, default 120) bounds the run, `TERMIUS_DEBUG=1` logs every screen of the wizard.
+- Terminal log (`TERMINAL_LOG`): if set, the driver appends every byte Termius hands to its terminal emulator
+  (xterm.js, by wrapping its `write` in the renderer) to that file, the counterpart of a CLI client's writes to its
+  tty for SSH-State-Learner's TERMINAL observation. The hook is in place before Termius connects. Only the terminal
+  is covered: the free app shows no banner, debug or disconnect message anywhere (checked with 10.4.1), and it does
+  not write extended data (stderr) to the terminal.
 - Termius publishes only its latest release. The build uses `images/termius/debs/Termius-<VERSION>.deb` if it is
   there (git-ignored, keep the package to rebuild a version) and otherwise downloads the current one; it fails if
   that is not `VERSION`.
