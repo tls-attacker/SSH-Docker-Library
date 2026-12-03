@@ -199,6 +199,12 @@ still does; keyboard-interactive password prompts are answered with the password
 How the channel and the connection are closed is the example's. Net::SSH::Perl ends its identification string with LF
 only, not CR LF.
 
+`sshd-cli` runs with `JAVA_OPTS="-Xmx64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"` (instead of `ssh.sh`'s
+`-server -Xms128M -Xmx512M`) and an AppCDS archive recorded at build time by one connection to a local listener
+(`files/automated/cds-training.exp`). Both only shorten the JVM start-up, the jars and code paths are the
+distribution's: a learner expects the client's version string within 50 ms of the TCP connect, which `ssh.sh`'s
+defaults missed when several clients started at once.
+
 The `paramiko-client` image is a scripted client, too, but from 2.8.0 on it runs the publickey script, which retries a
 failed connect without the key, i.e. opens a second connection to the server. `paramiko-client-automated` runs the
 password script for every version.

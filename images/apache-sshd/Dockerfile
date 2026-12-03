@@ -59,6 +59,18 @@ COPY --from=apache-sshd-automated-download /opt/apache-sshd /opt/apache-sshd
 COPY files/automated/login.exp /usr/local/bin/
 # sshd-cli stores accepted keys in ~/.ssh/known_hosts but, unlike OpenSSH, does not create ~/.ssh: an empty one is there
 RUN mkdir -m 700 /root/.ssh
+# JVM start-up only, no SSH behaviour: the same jars run the same code. The learner expects the client's version
+# string within 50 ms of the TCP connect; with ssh.sh's defaults (-server -Xms128M -Xmx512M) sshd-cli missed that in
+# all setup attempts when 12 SULs started at once (v7.1 smoke, 2026-12-03). JAVA_OPTS (documented by ssh.sh, it
+# replaces those defaults) sets a small heap and no C2 compiler; an AppCDS archive, recorded by one connection to a
+# local listener at build time, saves loading and verifying sshd's classes between connect and version string.
+COPY files/automated/cds-training.exp /tmp/
+ENV JAVA_OPTS="-Xmx64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+RUN (expect /tmp/cds-training.exp 22222 &) && sleep 1 && \
+    JAVA_OPTS="${JAVA_OPTS} -XX:ArchiveClassesAtExit=/opt/apache-sshd/sshd-cli.jsa" \
+      /opt/apache-sshd/bin/ssh.sh -p 22222 -w x -o StrictHostKeyChecking=no x@127.0.0.1 pwd || true; \
+    test -s /opt/apache-sshd/sshd-cli.jsa && rm -f /tmp/cds-training.exp /root/.ssh/known_hosts
+ENV JAVA_OPTS="${JAVA_OPTS} -XX:SharedArchiveFile=/opt/apache-sshd/sshd-cli.jsa"
 ARG VERSION
 LABEL ssh.implementation.name="apache-sshd" \
       ssh.implementation.version="${VERSION}" \
