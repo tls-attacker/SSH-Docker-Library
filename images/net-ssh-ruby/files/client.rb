@@ -1,4 +1,5 @@
-# Connects, authenticates with a password, runs one command in an exec channel, prints its output and disconnects.
+# The synopsis of Net::SSH's README (net-ssh v8.2.0): Net::SSH.start with a password, exec! one command, print its
+# output; the end of the block closes the connection. Authentication methods and algorithms stay Net::SSH's defaults.
 #
 # Usage: client.rb host port user password [command]
 #
@@ -41,16 +42,14 @@ end
 options = {
   port: port,
   password: password,
-  auth_methods: ['password'],
   # the container has a TTY, on which Net::SSH would otherwise ask for another password after a failed attempt
   non_interactive: true,
   timeout: 10,
-  global_known_hosts_file: [],
 }.merge(host_key_options(ENV['ACCEPT_HOSTKEY']))
 
 puts "Trying to connect to: [host=#{host}, port=#{port}, username=#{user}]"
 Net::SSH.start(host, user, **options) do |ssh|
   # until the server closes the channel; the block's end closes the connection
-  print ssh.exec!(command)
+  output = ssh.exec!(command)
+  puts output
 end
-$stdout.flush

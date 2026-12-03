@@ -32,7 +32,7 @@ expect -re {\d+> $}
 send "ssh:start().\r"
 
 expect -re {\d+> $}
-send "{ok, S} = ssh:connect(\"$ip\", $port, \[{user, \"$user\"}, {password, \"$password\"}, $hostkey_options, {auth_methods, \"password\"}\]).\r"
+send "{ok, S} = ssh:connect(\"$ip\", $port, \[{user, \"$user\"}, {password, \"$password\"}, $hostkey_options\]).\r"
 
 expect -re {\d+> $}
 send "{ok, Ch} = ssh_connection:session_channel(S, infinity).\r"

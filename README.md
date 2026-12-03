@@ -154,7 +154,7 @@ with the given password, runs one command and exits, so it can be driven from sc
 | asyncssh         | `-H host -p port -u user -P password -c command [-o] [-e]` (`-o`/`-e` print output/errors)      |
 | dropbear         | `host port user password [command]`                                                             |
 | erlang-ssh       | `host port user password command`                                                               |
-| go-crypto-ssh    | `-host host -port port -username user -password password -command command [-output] [-error]`   |
+| go-crypto-ssh    | `-host host -port port -username user -password password [-command command]`                    |
 | jsch             | `host port user password [command]`                                                             |
 | libssh           | `host port user password command`                                                               |
 | net-ssh-perl     | `host port user password [command]`                                                             |
@@ -176,15 +176,32 @@ is built with `password-client-0.65.patch` (build argument `PATCH`), the same ch
 
 JSch, Net::SSH (Ruby), Net::SSH::Perl and SwiftNIO SSH are libraries without a client program, and Termius is a
 desktop app: their directories have only an automated client (`"client": false`, `"automatedClient": true`, versions
-in `automatedClientVersions`). Their harnesses in `files/`, like those of the automated clients of `apache-sshd` (Apache
-MINA SSHD), `ssh-net` and `twisted-conch`, which sit next to the server or plain client of their directory, take
-`host port user password [command]`, authenticate with the password only, run the command (default `pwd`) in an exec
-channel and close the channel and the connection explicitly. Net::SSH::Perl ends its identification string with LF
+in `automatedClientVersions`). For a library, the automated client is the project's own example or documented usage,
+changed only where it has to be (credentials and command from the command line, no interactive prompts, host keys
+checked against `known_hosts` as `ACCEPT_HOSTKEY` says, see below); each file names its source at its top:
+
+| Automated client | Upstream source the harness follows                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| apache-sshd      | no harness: MINA SSHD's command line client (`sshd-cli`), `bin/ssh.sh` of the binary distribution      |
+| asyncssh         | `examples/simple_client.py`                                                                            |
+| go-crypto-ssh    | `ExampleDial` in `ssh/example_test.go`                                                                 |
+| jsch             | `examples/Exec.java`                                                                                   |
+| net-ssh-ruby     | the synopsis of the README                                                                             |
+| paramiko         | the `SSHClient` usage of its documentation (5.x ships no demos)                                         |
+| russh            | `russh/examples/client_exec_simple.rs`, patched (password authentication as in `sftp_client.rs`)       |
+| ssh-net          | the examples of `docfx/examples.md` ("Verify host identify", "Run a command")                          |
+| swift-nio-ssh    | `Sources/NIOSSHClient` (its `InteractivePasswordPromptDelegate.swift` unchanged)                        |
+| twisted-conch    | `docs/conch/howto/listings/echoclient_ssh.py`                                                          |
+
+The password is the only credential: the images hold no client keys and no agent, and each client keeps its default
+order of authentication methods (where the library tries `none`, `publickey` or `keyboard-interactive` by default, it
+still does; keyboard-interactive password prompts are answered with the password where the library does so itself).
+How the channel and the connection are closed is the example's. Net::SSH::Perl ends its identification string with LF
 only, not CR LF.
 
 The `paramiko-client` image is a scripted client, too, but from 2.8.0 on it runs the publickey script, which retries a
 failed connect without the key, i.e. opens a second connection to the server. `paramiko-client-automated` runs the
-password script for every version with `--password-only` (no keys from `~/.ssh`, no agent).
+password script for every version.
 
 ### Termius
 
@@ -248,15 +265,19 @@ which has no known hosts), so a known server can be set up by putting a `known_h
         rub-nds/openssh-client-automated:10.6p1 172.17.0.1 22203 sshattacker secret pwd
 
 What happens with a key that _differs_ from the known one for the host is the client's own behaviour: OpenSSH and
-Dropbear abort, for example, instead of asking, and so do the harnesses of the library clients (apache-sshd, jsch,
-net-ssh-perl, net-ssh-ruby, ssh-net, swift-nio-ssh, twisted-conch); Termius replaces it unless `ACCEPT_HOSTKEY=no`.
+Dropbear abort, for example, instead of asking, and so do the library clients (asyncssh, go-crypto-ssh, jsch,
+net-ssh-perl, net-ssh-ruby, paramiko, russh, twisted-conch, by their libraries' own checks; ssh-net and swift-nio-ssh,
+whose libraries keep no known hosts, by their harnesses' OpenSSH-like check); Termius replaces it unless
+`ACCEPT_HOSTKEY=no`. MINA SSHD's `sshd-cli` is the other way round: it accepts and stores an unknown key without asking
+and asks only about a changed one, so `ACCEPT_HOSTKEY` answers that question (with an empty `known_hosts`, `no` makes
+no difference).
 Not every client can do all three; the label lists what the image supports, and an unsupported value makes the client
 exit with an error (wolfSSH treats every value but `no` as `once`):
 
 | Image                          | `ssh.client.accept-hostkey` | How                                                                                     | Unset                 |
 | ------------------------------ | --------------------------- | --------------------------------------------------------------------------------------- | --------------------- |
-| apache-sshd-client-automated   | `yes,once,no`               | `KnownHostsServerKeyVerifier` (stores accepted keys); `once` on a copy of `known_hosts` | host keys not checked |
-| asyncssh-client(-automated)    | `once,no`                   | `validate_host_public_key`; asyncssh never writes `known_hosts`                         | host keys not checked |
+| apache-sshd-client-automated   | `yes,no`                    | expect answers `sshd-cli`'s prompt for a changed key; unknown keys are always stored    | host keys not checked |
+| asyncssh-client(-automated)    | `once,no`                   | `validate_host_public_key` for unknown keys only; asyncssh never writes `known_hosts`   | host keys not checked |
 | dropbear-client-automated      | `yes,no`                    | expect answers the `(y/n)` prompt; Dropbear always stores accepted keys                 | accepts and stores    |
 | erlang-ssh-client-automated    | `yes,once,no`               | `silently_accept_hosts`, `save_accepted_host`, `user_interaction`                       | accepts and stores    |
 | go-crypto-ssh-client-automated | `yes,once,no`               | `HostKeyCallback` on top of `knownhosts`                                                | host keys not checked |
@@ -265,7 +286,7 @@ exit with an error (wolfSSH treats every value but `no` as `once`):
 | net-ssh-perl-client-automated  | `yes,once,no`               | `strict_host_key_checking` (stores accepted keys); `once` on a copy of `known_hosts`    | host keys not checked |
 | net-ssh-ruby-client-automated  | `yes,once,no`               | `verify_host_key` `:accept_new` or `:always`; `once` on a copy of `known_hosts`         | host keys not checked |
 | openssh-client-automated       | `yes,no`                    | expect answers the `(yes/no)` prompt; OpenSSH always stores accepted keys               | accepts and stores    |
-| paramiko-client(-automated)    | `yes,once,no`               | `AutoAddPolicy`, `WarningPolicy` or a rejecting policy                                  | accepts and stores    |
+| paramiko-client(-automated)    | `yes,once,no`               | `AutoAddPolicy`, `WarningPolicy` or `RejectPolicy`                                      | accepts and stores    |
 | russh-client-automated         | `yes,once,no`               | `check_server_key` in `password-client*.patch`                                          | host keys not checked |
 | ssh-net-client-automated       | `yes,once,no`               | `HostKeyReceived`; the harness reads and appends plain `known_hosts` entries            | host keys not checked |
 | swift-nio-ssh-client-automated | `yes,once,no`               | server authentication delegate; the harness reads and appends plain entries             | host keys not checked |

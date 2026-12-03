@@ -13,7 +13,9 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * Connects, authenticates with a password, runs one command in an exec channel, prints its output and disconnects.
+ * JSch's examples/Exec.java (jsch-2.28.8) without its Swing dialogs: connects, authenticates with the password from
+ * the command line, runs one command in an exec channel, prints its output until the server closes the channel and
+ * disconnects.
  *
  * <p>Usage: JschClient host port user password [command]
  *
@@ -55,21 +57,41 @@ public class JschClient {
             // the repository decides on unknown keys, so JSch only has to enforce its answer
             session.setConfig("StrictHostKeyChecking", "yes");
         }
+        // the only credential; JSch's default PreferredAuthentications order stays (keyboard-interactive answers a
+        // password prompt with it)
         session.setPassword(password);
-        session.setConfig("PreferredAuthentications", "password");
 
         System.out.println("Trying to connect to: [host=" + host + ", port=" + port + ", username=" + user + "]");
         session.connect(10_000);
+        // from here on as JSch's examples/Exec.java (jsch-2.28.8)
         ChannelExec channel = (ChannelExec) session.openChannel("exec");
         channel.setCommand(command);
         channel.setInputStream(null);
-        channel.setErrStream(System.err, true);
-        InputStream output = channel.getInputStream();
+        channel.setErrStream(System.err);
+        InputStream in = channel.getInputStream();
         channel.connect(10_000);
-        // until the server sends EOF or closes the channel
-        output.transferTo(System.out);
-        System.out.flush();
-        // close the channel and the connection explicitly, so CHANNEL_CLOSE and DISCONNECT are always sent
+
+        byte[] tmp = new byte[1024];
+        while (true) {
+            while (in.available() > 0) {
+                int i = in.read(tmp, 0, 1024);
+                if (i < 0) {
+                    break;
+                }
+                System.out.print(new String(tmp, 0, i));
+            }
+            if (channel.isClosed()) {
+                if (in.available() > 0) {
+                    continue;
+                }
+                System.out.println("exit-status: " + channel.getExitStatus());
+                break;
+            }
+            try {
+                Thread.sleep(1000);
+            } catch (Exception ee) {
+            }
+        }
         channel.disconnect();
         session.disconnect();
     }

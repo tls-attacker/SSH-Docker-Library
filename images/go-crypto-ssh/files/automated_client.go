@@ -1,13 +1,16 @@
-/**
-Authored by ChatGPT based on paramiko-client-script.py
-*/
+// ExampleDial of golang.org/x/crypto/ssh (ssh/example_test.go, x/crypto v0.59.0), taking the server, the credentials
+// and the command from the command line: dial with a password, run one command in a session, print its output.
+// Changed from the example: the HostKeyCallback checks ~/.ssh/known_hosts with the knownhosts package instead of
+// FixedHostKey (see hostKeyCallback) and the TCP connect is bounded by ClientConfig.Timeout.
+//
+// Usage: ssh-client-automated -host host -port port -username user -password password [-command command]
 package main
 
 import (
+	"bytes"
 	"errors"
 	"flag"
 	"fmt"
-	"io"
 	"log"
 	"net"
 	"os"
@@ -18,9 +21,10 @@ import (
 	"golang.org/x/crypto/ssh/knownhosts"
 )
 
-// hostKeyCallback trusts the keys in ~/.ssh/known_hosts and treats unknown keys as ACCEPT_HOSTKEY says: yes
-// (accept and append them to known_hosts), once (accept) or no (reject). A key that differs from a known one for the host is
-// rejected either way. Without ACCEPT_HOSTKEY, host keys are not checked at all, as before.
+// hostKeyCallback trusts the keys in ~/.ssh/known_hosts and treats unknown keys as ACCEPT_HOSTKEY says: yes (accept
+// and append them to known_hosts), once (accept) or no (reject). A key that differs from a known one for the host, a
+// revoked key or a broken file is rejected either way, as the knownhosts.KeyError documentation prescribes for
+// non-interactive clients. Without ACCEPT_HOSTKEY, host keys are not checked at all, as before.
 func hostKeyCallback() (ssh.HostKeyCallback, error) {
 	prompt, set := os.LookupEnv("ACCEPT_HOSTKEY")
 	if !set {
@@ -69,100 +73,45 @@ func hostKeyCallback() (ssh.HostKeyCallback, error) {
 }
 
 func main() {
-	var host string
-	var port int
-	var username string
-	var password string
-	var command string
-	var showOut bool
-	var showErr bool
-
-	flag.StringVar(&host, "host", "127.0.0.1", "hostname or ip")
-	flag.IntVar(&port, "port", 22, "port")
-	flag.StringVar(&username, "username", "sshattacker", "username")
-	flag.StringVar(&password, "password", "secret", "password")
-	flag.StringVar(&command, "command", "pwd", "command")
-	flag.BoolVar(&showOut, "output", false, "print output")
-	flag.BoolVar(&showErr, "error", false, "print error")
+	host := flag.String("host", "127.0.0.1", "hostname or ip")
+	port := flag.Int("port", 22, "port")
+	username := flag.String("username", "sshattacker", "username")
+	password := flag.String("password", "secret", "password")
+	command := flag.String("command", "pwd", "command")
 	flag.Parse()
-
-	if showOut {
-		fmt.Println("init Client")
-	}
-
-	addr := fmt.Sprintf("%s:%d", host, port)
-	fmt.Printf("Trying to connect to: [host=%s, port=%d, username=%s, password=%s]\n",
-		host, port, username, password)
 
 	checkHostKey, err := hostKeyCallback()
 	if err != nil {
-		log.Fatalf("host key setup failed: %v", err)
+		log.Fatal("Host key setup failed: ", err)
 	}
-	sshConfig := &ssh.ClientConfig{
-		User:            username,
-		Auth:            []ssh.AuthMethod{ssh.Password(password)},
+
+	// from here on ExampleDial
+	config := &ssh.ClientConfig{
+		User: *username,
+		Auth: []ssh.AuthMethod{
+			ssh.Password(*password),
+		},
 		HostKeyCallback: checkHostKey,
 		Timeout:         10 * time.Second,
 	}
-
-	// Dial TCP first to get clearer error messages on connection issues (optional)
-	conn, err := net.DialTimeout("tcp", addr, 10*time.Second)
+	addr := net.JoinHostPort(*host, fmt.Sprint(*port))
+	fmt.Printf("Trying to connect to: [host=%s, port=%d, username=%s]\n", *host, *port, *username)
+	client, err := ssh.Dial("tcp", addr, config)
 	if err != nil {
-		log.Fatalf("tcp connect failed: %v", err)
+		log.Fatal("Failed to dial: ", err)
 	}
-	defer conn.Close()
-
-	ncc, chans, reqs, err := ssh.NewClientConn(conn, addr, sshConfig)
-	if err != nil {
-		log.Fatalf("ssh handshake failed: %v", err)
-	}
-	client := ssh.NewClient(ncc, chans, reqs)
 	defer client.Close()
 
-	if showOut {
-		fmt.Println("start command")
-	}
 	session, err := client.NewSession()
 	if err != nil {
-		log.Fatalf("failed to create session: %v", err)
+		log.Fatal("Failed to create session: ", err)
 	}
 	defer session.Close()
 
-	stdoutPipe, err := session.StdoutPipe()
-	if err != nil {
-		log.Fatalf("stdout pipe: %v", err)
+	var b bytes.Buffer
+	session.Stdout = &b
+	if err := session.Run(*command); err != nil {
+		log.Fatal("Failed to run: " + err.Error())
 	}
-	stderrPipe, err := session.StderrPipe()
-	if err != nil {
-		log.Fatalf("stderr pipe: %v", err)
-	}
-
-	if err := session.Start(command); err != nil {
-		log.Fatalf("failed to start command: %v", err)
-	}
-
-	outBytes, _ := io.ReadAll(stdoutPipe)
-	errBytes, _ := io.ReadAll(stderrPipe)
-
-	if err := session.Wait(); err != nil {
-		// Don't always treat it as fatal; we still want to show captured stderr if requested
-		if showErr {
-			fmt.Println("error: ", string(errBytes))
-		}
-		log.Printf("command finished with error: %v", err)
-		os.Exit(1)
-	}
-
-	if showOut {
-		fmt.Println("finish")
-		fmt.Println("output: ", string(outBytes))
-	} else {
-		// If not showOut but user requested only stdout/err flags, still print accordingly:
-		if showOut {
-			fmt.Println(string(outBytes))
-		}
-		if showErr {
-			fmt.Println("error: ", string(errBytes))
-		}
-	}
+	fmt.Println(b.String())
 }

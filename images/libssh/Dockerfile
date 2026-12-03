@@ -85,6 +85,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY login.exp /usr/local/bin/
 WORKDIR /usr/local/bin
+# The password is the client's only credential: the example client would otherwise offer the keys of the client
+# image's ~/.ssh first (publickey). ~/.ssh itself stays for known_hosts.
+RUN rm -f /root/.ssh/id_*
 
 ARG VERSION
 LABEL "ssh.implementation.name"="libssh" \

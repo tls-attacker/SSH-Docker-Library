@@ -1,8 +1,8 @@
 # Dockerfile for Apache MINA SSHD (pure-Java SSH client and server library).
 #
 # The Maven artifact org.apache.sshd:sshd-core is the implementation under
-# test; Server.java is only the thin application around it, as
-# files/automated/MinaSshdClient.java is for the automated client.
+# test; Server.java is only the thin application around it. The automated
+# client is MINA SSHD's own command line client (sshd-cli), see below.
 ARG VERSION_JAVA=21
 
 # hadolint ignore=DL3049
@@ -35,30 +35,35 @@ ENV SSH_USERNAME="${USERNAME}" SSH_PASSWORD="${PASSWORD}"
 ENTRYPOINT [ "java", "-cp", "/app/app.jar:/app/lib/*", "Server" ]
 EXPOSE 22
 
-# Automated client: files/automated/MinaSshdClient.java logs in with a
-# password, runs one command and answers the host key prompt as ACCEPT_HOSTKEY
-# says. Its own pom.xml resolves sshd-core with the slf4j-simple 1.7 binding
-# that matches sshd-core's slf4j 1.7 API (a 2.x binding stays silent with it,
-# so MINA would not log why it drops a connection).
+# Automated client: Apache MINA SSHD's own command line client (sshd-cli, class
+# org.apache.sshd.cli.client.SshClientMain), run by bin/ssh.sh of the official
+# binary distribution apache-sshd-<VERSION>.tar.gz exactly as Apache ships it
+# (its lib/ and launcher unchanged, no Bouncy Castle). files/automated/login.exp
+# only starts it as `ssh.sh -p port -w password user@host command` and answers
+# its one host key prompt, see README.md.
 # hadolint ignore=DL3049
-FROM maven:3.9-eclipse-temurin-${VERSION_JAVA} AS apache-sshd-automated-builder
+FROM maven:3.9-eclipse-temurin-${VERSION_JAVA} AS apache-sshd-automated-download
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-WORKDIR /usr/src
 ARG VERSION
-COPY files/automated/pom.xml /usr/src/
-RUN mvn -q dependency:copy-dependencies -Dsshd.version=${VERSION} -DincludeScope=runtime -DoutputDirectory=/usr/src/lib
-COPY files/automated/MinaSshdClient.java /usr/src/
-RUN javac -cp "lib/*" -d classes MinaSshdClient.java
+WORKDIR /download
+# Maven Central publishes a SHA-1 (not a SHA-512) next to the archive
+RUN base="https://repo1.maven.org/maven2/org/apache/sshd/apache-sshd/${VERSION}/apache-sshd-${VERSION}.tar.gz" && \
+    curl -fsSL -o apache-sshd.tar.gz "${base}" && \
+    echo "$(curl -fsSL "${base}.sha1")  apache-sshd.tar.gz" | sha1sum -c - && \
+    mkdir -p /opt/apache-sshd && tar xzf apache-sshd.tar.gz --strip-components=1 -C /opt/apache-sshd
 
 FROM eclipse-temurin:${VERSION_JAVA}-jre AS apache-sshd-client-automated
-WORKDIR /usr/src
-COPY --from=apache-sshd-automated-builder /usr/src/lib /usr/src/lib
-COPY --from=apache-sshd-automated-builder /usr/src/classes /usr/src/classes
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN apt-get update && apt-get install -y --no-install-recommends expect && rm -rf /var/lib/apt/lists/*
+COPY --from=apache-sshd-automated-download /opt/apache-sshd /opt/apache-sshd
+COPY files/automated/login.exp /usr/local/bin/
+# sshd-cli stores accepted keys in ~/.ssh/known_hosts but, unlike OpenSSH, does not create ~/.ssh: an empty one is there
+RUN mkdir -m 700 /root/.ssh
 ARG VERSION
 LABEL ssh.implementation.name="apache-sshd" \
       ssh.implementation.version="${VERSION}" \
       ssh.implementation.type="client-automated"
-# answers the host key prompt as ACCEPT_HOSTKEY says, see README.md
-LABEL ssh.client.accept-hostkey="yes,once,no"
-# a short-lived client: a small heap and no JIT warm-up keep the start fast; MINA logs warnings and errors only
-ENTRYPOINT ["java", "-Xmx64m", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-Dorg.slf4j.simpleLogger.defaultLogLevel=warn", "-cp", "/usr/src/classes:/usr/src/lib/*", "MinaSshdClient"]
+# sshd-cli never asks about an unknown host key (it accepts and stores it); ACCEPT_HOSTKEY answers its prompt for a
+# changed key, see README.md
+LABEL ssh.client.accept-hostkey="yes,no"
+ENTRYPOINT ["expect", "/usr/local/bin/login.exp"]

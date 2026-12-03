@@ -28,21 +28,20 @@ if (prompt != null && prompt is not ("yes" or "once" or "no"))
     return 1;
 }
 
-var connectionInfo = new ConnectionInfo(host, port, user, new PasswordAuthenticationMethod(user, password))
-{
-    Timeout = TimeSpan.FromSeconds(10),
-};
-using var client = new SshClient(connectionInfo);
+// As SSH.NET's documented examples (docfx/examples.md, 2026.0.1: "Verify host identify", "Run a command"): a client
+// with a password, a HostKeyReceived handler, RunCommand, Disconnect
+using var client = new SshClient(host, port, user, password);
+client.ConnectionInfo.Timeout = TimeSpan.FromSeconds(10);
 client.HostKeyReceived += (_, e) => e.CanTrust = prompt == null || KnownHosts.Decide(host, port, e, prompt);
 
 Console.WriteLine($"Trying to connect to: [host={host}, port={port}, username={user}]");
 try
 {
     client.Connect();
-    using (var sshCommand = client.CreateCommand(command))
+    // until the server closes the channel
+    using (var sshCommand = client.RunCommand(command))
     {
-        // until the server closes the channel
-        Console.Write(sshCommand.Execute());
+        Console.Write(sshCommand.Result);
         Console.Error.Write(sshCommand.Error);
     }
     client.Disconnect();

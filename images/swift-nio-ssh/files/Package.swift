@@ -18,6 +18,8 @@ let package = Package(
                 .product(name: "NIOSSH", package: "swift-nio-ssh"),
                 .product(name: "NIOCore", package: "swift-nio"),
                 .product(name: "NIOPosix", package: "swift-nio"),
+                // for the example's InteractivePasswordPromptDelegate
+                .product(name: "NIOConcurrencyHelpers", package: "swift-nio"),
             ]
         )
     ]

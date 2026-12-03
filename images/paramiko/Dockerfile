@@ -31,8 +31,8 @@ LABEL ssh.implementation.name="paramiko" \
 LABEL ssh.client.accept-hostkey="yes,once,no"
 ENTRYPOINT ["python", "paramiko-client-script.py"]
 
-# Automated client: the password script for every version, with --password-only (no keys from ~/.ssh, no agent).
-# The publickey script of the client image retries every failed connect without the key, i.e. opens a second
+# Automated client: the password script for every version, with paramiko's default connect options (no keys exist in
+# ~/.ssh and there is no agent, so the password is the only credential). The publickey script of the client image retries every failed connect without the key, i.e. opens a second
 # connection to the server after any protocol error, which makes state learning nondeterministic.
 FROM paramiko-base AS paramiko-client-automated
 COPY paramiko-client-script.py /usr/src/
@@ -42,4 +42,4 @@ LABEL ssh.implementation.name="paramiko" \
       ssh.implementation.type="client-automated"
 # answers the host key prompt as ACCEPT_HOSTKEY says, see README.md
 LABEL ssh.client.accept-hostkey="yes,once,no"
-ENTRYPOINT ["python", "paramiko-client-script.py", "--password-only"]
+ENTRYPOINT ["python", "paramiko-client-script.py"]

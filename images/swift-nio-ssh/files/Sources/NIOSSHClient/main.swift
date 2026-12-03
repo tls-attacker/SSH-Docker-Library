@@ -1,5 +1,8 @@
-// Connects, authenticates with a password, runs one command in an exec channel, prints its output and disconnects.
-// Follows swift-nio-ssh's NIOSSHClient example.
+// swift-nio-ssh's NIOSSHClient example (Sources/NIOSSHClient, tag 0.15.3) for a client without a terminal: connects,
+// authenticates with the example's InteractivePasswordPromptDelegate (copied unchanged; it never prompts, as user and
+// password are given), runs one command in an exec channel and prints its output until the server closes the channel.
+// Changed from the example: positional arguments instead of SimpleCLIParser, a known_hosts host key delegate instead
+// of AcceptAllHostKeysDelegate, and the output written directly instead of through a stdin/stdout pipe channel.
 //
 // Usage: NIOSSHClient host port user password [command]
 //
@@ -17,29 +20,12 @@ struct ClientError: Error, CustomStringConvertible {
     let description: String
 }
 
-/// Offers the password once, and nothing else.
-final class PasswordDelegate: NIOSSHClientUserAuthenticationDelegate {
-    private let user: String
-    private let password: String
-    private var offered = false
-
-    init(user: String, password: String) {
-        self.user = user
-        self.password = password
-    }
-
-    func nextAuthenticationType(
-        availableMethods: NIOSSHAvailableUserAuthenticationMethods,
-        nextChallengePromise: EventLoopPromise<NIOSSHUserAuthenticationOffer?>
-    ) {
-        guard !offered, availableMethods.contains(.password) else {
-            nextChallengePromise.succeed(nil)
-            return
-        }
-        offered = true
-        nextChallengePromise.succeed(
-            NIOSSHUserAuthenticationOffer(username: user, serviceName: "", offer: .password(.init(password: password))))
-    }
+// As in the example's ExecHandler.swift
+enum SSHClientError: Swift.Error {
+    case passwordAuthenticationNotSupported
+    case commandExecFailed
+    case invalidChannelType
+    case invalidData
 }
 
 /// Decides on the server's host key as ACCEPT_HOSTKEY says, see the top of this file.
@@ -106,7 +92,9 @@ final class HostKeyDelegate: NIOSSHClientServerAuthenticationDelegate {
     }
 }
 
-/// Sends the exec request once the channel is open, prints what comes back and closes the channel on EOF.
+/// The example's ExampleExecHandler without its pipe channel: sends the exec request (want-reply false, as the
+/// example) once the channel is open and prints what comes back. The channel stays half-closed after the server's
+/// EOF until the server closes it, as in the example.
 final class ExecHandler: ChannelDuplexHandler {
     typealias InboundIn = SSHChannelData
     typealias InboundOut = ByteBuffer
@@ -126,7 +114,7 @@ final class ExecHandler: ChannelDuplexHandler {
     }
 
     func channelActive(context: ChannelHandlerContext) {
-        let execRequest = SSHChannelRequestEvent.ExecRequest(command: command, wantReply: true)
+        let execRequest = SSHChannelRequestEvent.ExecRequest(command: command, wantReply: false)
         context.triggerUserOutboundEvent(execRequest).whenFailure { _ in
             context.close(promise: nil)
         }
@@ -136,9 +124,6 @@ final class ExecHandler: ChannelDuplexHandler {
         switch event {
         case is SSHChannelRequestEvent.ExitStatus:
             break
-        case ChannelEvent.inputClosed:
-            // the server sent EOF: close our side, too
-            context.channel.close(promise: nil)
         default:
             context.fireUserInboundEventTriggered(event)
         }
@@ -146,7 +131,10 @@ final class ExecHandler: ChannelDuplexHandler {
 
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
         let data = unwrapInboundIn(data)
-        guard case .byteBuffer(let bytes) = data.data else { return }
+        // as the example: anything but data on the channel or stderr ends the client
+        guard case .byteBuffer(let bytes) = data.data else {
+            fatalError("Unexpected read type")
+        }
         let output = Data(bytes.readableBytesView)
         switch data.type {
         case .channel:
@@ -154,7 +142,7 @@ final class ExecHandler: ChannelDuplexHandler {
         case .stdErr:
             FileHandle.standardError.write(output)
         default:
-            break
+            fatalError("Unexpected message type")
         }
     }
 }
@@ -186,14 +174,13 @@ let group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
 defer { try? group.syncShutdownGracefully() }
 
 let bootstrap = ClientBootstrap(group: group)
-    .connectTimeout(.seconds(10))
     .channelInitializer { channel in
         channel.eventLoop.makeCompletedFuture {
             try channel.pipeline.syncOperations.addHandlers([
                 NIOSSHHandler(
                     role: .client(
                         .init(
-                            userAuthDelegate: PasswordDelegate(user: user, password: password),
+                            userAuthDelegate: InteractivePasswordPromptDelegate(username: user, password: password),
                             serverAuthDelegate: HostKeyDelegate(host: host, port: port, prompt: prompt))),
                     allocator: channel.allocator,
                     inboundChildChannelInitializer: nil),
@@ -201,6 +188,8 @@ let bootstrap = ClientBootstrap(group: group)
             ])
         }
     }
+    .channelOption(ChannelOptions.socket(SocketOptionLevel(SOL_SOCKET), SO_REUSEADDR), value: 1)
+    .channelOption(ChannelOptions.socket(SocketOptionLevel(IPPROTO_TCP), TCP_NODELAY), value: 1)
 
 // unbuffered, like the channel output, so the lines keep their order
 FileHandle.standardOutput.write("Trying to connect to: [host=\(host), port=\(port), username=\(user)]\n".data(using: .utf8)!)
@@ -210,7 +199,7 @@ do {
         let promise = channel.eventLoop.makePromise(of: Channel.self)
         sshHandler.createChannel(promise) { childChannel, channelType in
             guard channelType == .session else {
-                return channel.eventLoop.makeFailedFuture(ClientError(description: "unexpected channel type"))
+                return channel.eventLoop.makeFailedFuture(SSHClientError.invalidChannelType)
             }
             return childChannel.eventLoop.makeCompletedFuture {
                 try childChannel.pipeline.syncOperations.addHandlers([ExecHandler(command: command), ErrorHandler()])

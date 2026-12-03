@@ -8,13 +8,25 @@ import os
 import sys
 
 
+KNOWN_HOSTS = os.path.expanduser("~/.ssh/known_hosts")
+
+
 class HostKeyPolicyClient(asyncssh.SSHClient):
-    """Decides on host keys that are not in ~/.ssh/known_hosts as ACCEPT_HOSTKEY says."""
+    """
+    Decides on host keys that are not in ~/.ssh/known_hosts as ACCEPT_HOSTKEY says. asyncssh asks this for every key it
+    does not trust, also for one that differs from the keys known_hosts has for the host: such a changed key is
+    rejected, as asyncssh does without this callback ("the connection will fail if ... the key doesn't match").
+    """
 
     def __init__(self, accept):
         self._accept = accept
 
     def validate_host_public_key(self, host, addr, port, key):
+        if os.path.isfile(KNOWN_HOSTS):
+            # matched as asyncssh matches its own known_hosts (no port for the default port 22)
+            known_keys = asyncssh.match_known_hosts(KNOWN_HOSTS, host, addr, port if port != 22 else None)[0]
+            if known_keys:
+                return False
         return self._accept
 
 

@@ -8,20 +8,12 @@ import click
 
 
 # How to treat a host key that is not in ~/.ssh/known_hosts, from ACCEPT_HOSTKEY: yes (accept and store it there),
-# once (accept for this connection only) or no (reject)
-class HostKeyRejected(paramiko.SSHException):
-    """The host key is unknown and ACCEPT_HOSTKEY says to reject it."""
-
-
-class RejectUnknownHostKey(paramiko.MissingHostKeyPolicy):
-    def missing_host_key(self, client, hostname, key):
-        raise HostKeyRejected("Host key of %s is not in known_hosts" % hostname)
-
-
+# once (accept for this connection only) or no (reject), each with paramiko's own policy. A key that differs from a
+# known one always raises BadHostKeyException, whatever the policy.
 HOSTKEY_POLICIES = {
     "yes": paramiko.AutoAddPolicy,
     "once": paramiko.WarningPolicy,
-    "no": RejectUnknownHostKey,
+    "no": paramiko.RejectPolicy,
 }
 KNOWN_HOSTS = os.path.expanduser("~/.ssh/known_hosts")
 
@@ -60,7 +52,7 @@ def configure_host_keys(client):
     "--password-only",
     is_flag=True,
     default=False,
-    help="authenticate with the password only: no keys from ~/.ssh, no agent (the automated client)",
+    help="authenticate with the password only: no keys from ~/.ssh, no agent (unused by the images)",
 )
 def client_start(host, port, username, password, command, output, error, password_only):
     if output:
@@ -81,7 +73,8 @@ def client_start(host, port, username, password, command, output, error, passwor
         + password
         + "]"
     )
-    # paramiko also tries keys from ~/.ssh and an agent by default (look_for_keys, allow_agent)
+    # paramiko also tries keys from ~/.ssh and an agent by default (look_for_keys, allow_agent); the automated image
+    # has neither, so the password is its only credential
     client.connect(
         host,
         port=port,
