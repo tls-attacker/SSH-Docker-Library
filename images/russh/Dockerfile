@@ -70,7 +70,10 @@ ENTRYPOINT [ "/install/bin/russh-client" ]
 # releases 0.50.1 to 0.62.7, see automatedClientVersions in specs.json. In
 # 0.65, check_server_key takes a PublicKeyOrCertificate; for 0.65.4 the PATCH
 # build argument selects password-client-0.65.patch, the same change for it
-# (a host certificate is checked by the key it certifies).
+# (a host certificate is checked by the key it certifies). Instead of the one
+# ecdh-sha2-nistp521 method, it offers every key exchange method 0.65 implements
+# (its default order, then the ECDH NIST curves; no SHA-1 methods, no strict KEX
+# marker), so the learner can pick any family with --kex.
 FROM russh-base AS russh-automated-build
 RUN apt-get update && \
     apt-get install -y --no-install-recommends patch \
