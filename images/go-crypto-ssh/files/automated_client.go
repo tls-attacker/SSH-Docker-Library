@@ -1,7 +1,8 @@
 // ExampleDial of golang.org/x/crypto/ssh (ssh/example_test.go, x/crypto v0.59.0), taking the server, the credentials
 // and the command from the command line: dial with a password, run one command in a session, print its output.
 // Changed from the example: the HostKeyCallback checks ~/.ssh/known_hosts with the knownhosts package instead of
-// FixedHostKey (see hostKeyCallback) and the TCP connect is bounded by ClientConfig.Timeout.
+// FixedHostKey (see hostKeyCallback), the TCP connect is bounded by ClientConfig.Timeout and the key exchange list
+// adds diffie-hellman-group-exchange-sha256 (see keyExchanges).
 //
 // Usage: ssh-client-automated -host host -port port -username user -password password [-command command]
 package main
@@ -72,6 +73,23 @@ func hostKeyCallback() (ssh.HostKeyCallback, error) {
 	}, nil
 }
 
+// keyExchanges is x/crypto's default key exchange list (defaultKexAlgos in ssh/common.go, v0.59.0, unchanged and in
+// its order) followed by diffie-hellman-group-exchange-sha256. x/crypto implements the group exchange and counts it
+// as secure (supportedKexAlgos) but does not offer it by default; appending it lets the learner test the DH GEX family
+// with this client (--kex pins the method), while every method of the default list keeps its place in the
+// negotiation. ssh.SupportedAlgorithms() is not used: it would also add diffie-hellman-group16-sha512 and drop
+// diffie-hellman-group14-sha1.
+var keyExchanges = []string{
+	ssh.KeyExchangeMLKEM768X25519,
+	ssh.KeyExchangeCurve25519,
+	ssh.KeyExchangeECDHP256,
+	ssh.KeyExchangeECDHP384,
+	ssh.KeyExchangeECDHP521,
+	ssh.KeyExchangeDH14SHA256,
+	ssh.InsecureKeyExchangeDH14SHA1,
+	ssh.KeyExchangeDHGEXSHA256,
+}
+
 func main() {
 	host := flag.String("host", "127.0.0.1", "hostname or ip")
 	port := flag.Int("port", 22, "port")
@@ -94,6 +112,7 @@ func main() {
 		HostKeyCallback: checkHostKey,
 		Timeout:         10 * time.Second,
 	}
+	config.KeyExchanges = keyExchanges
 	addr := net.JoinHostPort(*host, fmt.Sprint(*port))
 	fmt.Printf("Trying to connect to: [host=%s, port=%d, username=%s]\n", *host, *port, *username)
 	client, err := ssh.Dial("tcp", addr, config)

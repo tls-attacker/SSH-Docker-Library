@@ -193,6 +193,10 @@ checked against `known_hosts` as `ACCEPT_HOSTKEY` says, see below); each file na
 | swift-nio-ssh    | `Sources/NIOSSHClient` (its `InteractivePasswordPromptDelegate.swift` unchanged)                        |
 | twisted-conch    | `docs/conch/howto/listings/echoclient_ssh.py`                                                          |
 
+One addition beyond that: the go-crypto-ssh client also offers `diffie-hellman-group-exchange-sha256`, which
+x/crypto implements and counts as secure but leaves out of its default key exchange list. It is appended after the
+unchanged default list, so the DH group exchange can be learned with this client too (the learner pins the method).
+
 The password is the only credential: the images hold no client keys and no agent, and each client keeps its default
 order of authentication methods (where the library tries `none`, `publickey` or `keyboard-interactive` by default, it
 still does; keyboard-interactive password prompts are answered with the password where the library does so itself).
