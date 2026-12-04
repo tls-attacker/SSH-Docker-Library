@@ -550,4 +550,6 @@ services:
       target: libssh-client-automated
       args:
         VERSION: "0.12.2"
+        # OpenSSL 3.5 LTS instead of bullseye's 1.1.1w (EOL 2023-09)
+        DEBIAN_RELEASE: trixie
     profiles: [client-automated]

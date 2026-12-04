@@ -366,4 +366,8 @@ services:
       target: wolfssh-client-automated
       args:
         VERSION: "1.6.0"
+        # latest patch release of the 5.9 series wolfSSH 1.6.0 is tested against (default 5.9.1)
+        VERSION_SSL: "5.9.4"
+        # curve25519-sha256 and mlkem768x25519-sha256, as wolfSSH's CI builds wolfSSL
+        WOLFSSL_CONFIGURE_EXTRA: "--enable-curve25519"
     profiles: [client-automated]

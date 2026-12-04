@@ -43,8 +43,12 @@ WORKDIR /src/wolfssl
 # wolfssh/internal.h); without them the client/server only ever offer
 # nistp256, so they can't negotiate with a peer restricted to P-521 (e.g.
 # SSH-State-Learner's default server config).
+# WOLFSSL_CONFIGURE_EXTRA adds wolfSSL features beyond the --enable-ssh build of wolfSSH's README. Without
+# --enable-curve25519 (HAVE_CURVE25519) wolfSSH compiles out curve25519-sha256 and mlkem768x25519-sha256
+# (wolfssh/internal.h); wolfSSH's CI builds wolfSSL with --enable-all or with --enable-curve25519.
+ARG WOLFSSL_CONFIGURE_EXTRA=""
 RUN ./autogen.sh && \
-    CFLAGS="-DHAVE_ECC384 -DHAVE_ECC521" ./configure --enable-ssh --prefix=/install/wolfSSL --enable-cryptonly && \
+    CFLAGS="-DHAVE_ECC384 -DHAVE_ECC521" ./configure --enable-ssh --prefix=/install/wolfSSL --enable-cryptonly ${WOLFSSL_CONFIGURE_EXTRA} && \
     make && \
     make install
 

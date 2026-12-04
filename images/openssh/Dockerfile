@@ -1,13 +1,20 @@
 # Dockerfile for OpenSSH 8+ (based on Debian Bullseye)
 
+# Debian release of every stage. bullseye (OpenSSL 1.1.1, EOL) stays the default, as older OpenSSH/libssh releases do
+# not build against OpenSSL 3; the current automated clients set trixie (OpenSSL 3.5 LTS) in compose.yml.
+ARG DEBIAN_RELEASE=bullseye
+
 ARG USERNAME=sshattacker
 ARG PASSWORD=secret
 
 # `openssh-builder` is just an intermediate image and does not require labels,
 # so we can disable that linter rule.
 # hadolint ignore=DL3049
-FROM debian:bullseye AS openssh-builder
-RUN sed -i -e "s|deb.debian.org/debian-security|archive.debian.org/debian-security|g" -e "s|security.debian.org|archive.debian.org|g" /etc/apt/sources.list && printf "Acquire::Check-Valid-Until \"false\";\n" > /etc/apt/apt.conf.d/99archive
+FROM debian:${DEBIAN_RELEASE} AS openssh-builder
+RUN if grep -q "^VERSION_CODENAME=bullseye" /etc/os-release; then \
+      sed -i -e "s|deb.debian.org/debian-security|archive.debian.org/debian-security|g" -e "s|security.debian.org|archive.debian.org|g" /etc/apt/sources.list && \
+      printf "Acquire::Check-Valid-Until \"false\";\n" > /etc/apt/apt.conf.d/99archive; \
+    fi
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -49,8 +56,11 @@ RUN if [ "${DEBUG_KEX}" -ne 0 ]; then cflags="-DDEBUG_KEX=1 -DDEBUG_KEXDH=1 -DDE
 # `openssh-base` is just an intermediate image and does not require labels, so
 # we can disable that linter rule.
 # hadolint ignore=DL3049
-FROM debian:bullseye AS openssh-base
-RUN sed -i -e "s|deb.debian.org/debian-security|archive.debian.org/debian-security|g" -e "s|security.debian.org|archive.debian.org|g" /etc/apt/sources.list && printf "Acquire::Check-Valid-Until \"false\";\n" > /etc/apt/apt.conf.d/99archive
+FROM debian:${DEBIAN_RELEASE} AS openssh-base
+RUN if grep -q "^VERSION_CODENAME=bullseye" /etc/os-release; then \
+      sed -i -e "s|deb.debian.org/debian-security|archive.debian.org/debian-security|g" -e "s|security.debian.org|archive.debian.org|g" /etc/apt/sources.list && \
+      printf "Acquire::Check-Valid-Until \"false\";\n" > /etc/apt/apt.conf.d/99archive; \
+    fi
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl-dev \

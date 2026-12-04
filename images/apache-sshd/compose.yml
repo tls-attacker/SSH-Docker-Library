@@ -77,4 +77,8 @@ services:
       target: apache-sshd-client-automated
       args:
         VERSION: "2.20.1"
+        # current LTS, as for JSch
+        VERSION_JAVA: "25"
+        # Bouncy Castle for sshd-core's ML-KEM and sntrup761 key exchanges (not in Apache's distribution)
+        VERSION_BC: "1.87"
     profiles: [client-automated]

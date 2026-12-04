@@ -37,8 +37,8 @@ EXPOSE 22
 
 # Automated client: Apache MINA SSHD's own command line client (sshd-cli, class
 # org.apache.sshd.cli.client.SshClientMain), run by bin/ssh.sh of the official
-# binary distribution apache-sshd-<VERSION>.tar.gz exactly as Apache ships it
-# (its lib/ and launcher unchanged, no Bouncy Castle). files/automated/login.exp
+# binary distribution apache-sshd-<VERSION>.tar.gz as Apache ships it (launcher
+# unchanged; lib/ unchanged unless VERSION_BC adds Bouncy Castle, see below). files/automated/login.exp
 # only starts it as `ssh.sh -p port -w password user@host command` and answers
 # its one host key prompt, see README.md.
 # hadolint ignore=DL3049
@@ -51,6 +51,16 @@ RUN base="https://repo1.maven.org/maven2/org/apache/sshd/apache-sshd/${VERSION}/
     curl -fsSL -o apache-sshd.tar.gz "${base}" && \
     echo "$(curl -fsSL "${base}.sha1")  apache-sshd.tar.gz" | sha1sum -c - && \
     mkdir -p /opt/apache-sshd && tar xzf apache-sshd.tar.gz --strip-components=1 -C /opt/apache-sshd
+# Apache's distribution ships without Bouncy Castle, an optional dependency of sshd-core (pom). sshd-core's ML-KEM
+# (mlkem768x25519-sha256) and sntrup761x25519-sha512 key exchanges are implemented on Bouncy Castle only and are not
+# offered without it. VERSION_BC (set for the current client in compose.yml) adds bcprov-jdk18on to lib/, which
+# bin/ssh.sh puts on the classpath with all other jars there.
+ARG VERSION_BC=""
+RUN if [ -n "${VERSION_BC}" ]; then \
+      base="https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/${VERSION_BC}/bcprov-jdk18on-${VERSION_BC}.jar" && \
+      curl -fsSL -o "/opt/apache-sshd/lib/bcprov-jdk18on-${VERSION_BC}.jar" "${base}" && \
+      echo "$(curl -fsSL "${base}.sha1")  /opt/apache-sshd/lib/bcprov-jdk18on-${VERSION_BC}.jar" | sha1sum -c -; \
+    fi
 
 FROM eclipse-temurin:${VERSION_JAVA}-jre AS apache-sshd-client-automated
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]

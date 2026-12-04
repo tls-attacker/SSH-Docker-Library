@@ -6,4 +6,6 @@ services:
       target: jsch-client-automated
       args:
         VERSION: "2.28.8"
+        # current LTS; JSch's ML-KEM (its default mlkem768x25519-sha256) needs Java 24+ or Bouncy Castle
+        VERSION_JAVA: "25"
     profiles: [client-automated]

@@ -4,6 +4,7 @@
 # Program.cs is the thin application around the NuGet package, as
 # files/automated/Program.cs is for the automated client.
 ARG VERSION_DOTNET=9.0
+ARG DOTNET_RUNTIME_VARIANT=""
 
 # hadolint ignore=DL3049
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS ssh-net-builder
@@ -32,12 +33,16 @@ ENTRYPOINT [ "/app/sshnet-client" ]
 FROM mcr.microsoft.com/dotnet/sdk:${VERSION_DOTNET} AS ssh-net-automated-builder
 WORKDIR /usr/src
 ARG VERSION
+ARG VERSION_DOTNET
 COPY files/automated/SshNetClient.csproj /usr/src/
-RUN dotnet restore -p:SshNetVersion=${VERSION}
+RUN dotnet restore -p:SshNetVersion=${VERSION} -p:TargetFramework=net${VERSION_DOTNET}
 COPY files/automated/Program.cs /usr/src/
-RUN dotnet publish -c Release --no-restore -p:SshNetVersion=${VERSION} -o /usr/src/out
+RUN dotnet publish -c Release --no-restore -p:SshNetVersion=${VERSION} -p:TargetFramework=net${VERSION_DOTNET} -o /usr/src/out
 
-FROM mcr.microsoft.com/dotnet/runtime:${VERSION_DOTNET} AS ssh-net-client-automated
+# DOTNET_RUNTIME_VARIANT picks the runtime image's distribution (default: Microsoft's default for the version).
+# .NET on Linux uses the distribution's OpenSSL for AES, ECDH and RSA; the default .NET 10 image is Ubuntu 24.04
+# (OpenSSL 3.0), the -resolute one Ubuntu 26.04 (OpenSSL 3.5 LTS); Debian 13 exists only as a .NET 10 preview.
+FROM mcr.microsoft.com/dotnet/runtime:${VERSION_DOTNET}${DOTNET_RUNTIME_VARIANT} AS ssh-net-client-automated
 WORKDIR /usr/src
 COPY --from=ssh-net-automated-builder /usr/src/out /usr/src/out
 ARG VERSION

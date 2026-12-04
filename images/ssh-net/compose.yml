@@ -102,4 +102,7 @@ services:
       target: ssh-net-client-automated
       args:
         VERSION: "2026.0.1"
+        # .NET 10 LTS on Ubuntu 26.04 (OpenSSL 3.5 LTS); .NET 9 and its bookworm OpenSSL 3.0 are EOL since 2026-11/2026-09
+        VERSION_DOTNET: "10.0"
+        DOTNET_RUNTIME_VARIANT: "-resolute"
     profiles: [client-automated]
