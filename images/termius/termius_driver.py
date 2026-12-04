@@ -16,13 +16,15 @@ Whether the connection is up or over is read from Termius' TCP socket to HOST:PO
 exits once that connection is closed, 0 if there was one, 1 otherwise. COMMAND is accepted for compatibility with
 the other images and ignored (the terminal only renders to a canvas). TERMIUS_TIMEOUT (seconds, default 120) bounds
 the whole run. After the connection closed, the app stays up for TERMIUS_LINGER seconds (default 30) before
-the driver stops it. TERMIUS_DEBUG=1 logs every screen.
+the driver stops it. TERMIUS_DEBUG=1 logs every screen. TERMINAL_LOG names a file that receives everything Termius
+writes to its terminal emulator (see TerminalLog).
 
 Host keys in /root/.ssh/known_hosts are imported into Termius with its own "Import" action of the Known Hosts screen
 before connecting, so a known or conflicting server can be set up as for the other images. Termius' import keeps only
 the first key of each host and takes comment lines for hosts. In turn, known_hosts mirrors Termius' (encrypted) trust
 store while the driver runs, so accepting or replacing a key changes known_hosts as with OpenSSH.
 """
+import base64
 import ipaddress
 import json
 import os
@@ -54,6 +56,8 @@ TIMEOUT = float(os.environ.get("TERMIUS_TIMEOUT", "120"))
 # tracer would see in whatever step it is reading; SSH-State-Learner's worker removes the container long before
 LINGER = float(os.environ.get("TERMIUS_LINGER", "30"))
 PASSWORD_PROMPTS = int(os.environ.get("TERMIUS_PASSWORD_PROMPTS", "3"))
+# If set, what Termius writes to its terminal emulator is appended to this file (see TerminalLog)
+TERMINAL_LOG_PATH = os.environ.get("TERMINAL_LOG")
 POLL = 0.05
 
 # ACCEPT_HOSTKEY values
@@ -334,6 +338,84 @@ class KnownHostsMirror:
         log(f"known_hosts mirrors Termius' store: {content.count(chr(10))} entries")
 
 
+# Records what Termius writes to its terminal emulator (xterm.js, rendered to a canvas): wraps Terminal.prototype.write
+# once an instance exists, so every terminal's input is kept as it is handed over, escape sequences included. The
+# instance is found through React's fiber tree. Returns whether the hook is in place.
+TERMINAL_HOOK_JS = r"""
+(() => {
+  if (window.__sslcTerminalHooked) return true;
+  if (!document.querySelector('.xterm')) return false;
+  const isTerminal = o => o && typeof o === 'object' && o._core && o.buffer && o.buffer.active && typeof o.write === 'function';
+  let terminal = null;
+  const visit = (v, depth, seen) => {
+    if (terminal || !v || typeof v !== 'object' || depth > 3 || seen.has(v)) return;
+    seen.add(v);
+    if (isTerminal(v)) { terminal = v; return; }
+    if (v instanceof Node || v === window) return;
+    let keys; try { keys = Object.keys(v); } catch (e) { return; }
+    for (const k of keys.slice(0, 60)) { let c; try { c = v[k]; } catch (e) { continue; } visit(c, depth + 1, seen); }
+  };
+  const root = document.getElementById('root') || document.body.firstElementChild;
+  const key = root && Object.keys(root).find(k => k.startsWith('__reactContainer'));
+  const stack = key ? [root[key]] : [];
+  const fibers = new Set();
+  while (stack.length && !terminal) {
+    const f = stack.pop();
+    if (!f || fibers.has(f)) continue;
+    fibers.add(f);
+    const seen = new Set();
+    visit(f.memoizedProps, 0, seen); visit(f.stateNode, 0, seen); visit(f.memoizedState, 0, seen); visit(f.ref, 0, seen);
+    if (f.child) stack.push(f.child);
+    if (f.sibling) stack.push(f.sibling);
+  }
+  if (!terminal) return false;
+  window.__sslcTerminalWrites = [];
+  const proto = Object.getPrototypeOf(terminal);
+  const write = proto.write;
+  const encoder = new TextEncoder();
+  proto.write = function (data, callback) {
+    try {
+      const bytes = typeof data === 'string' ? encoder.encode(data) : new Uint8Array(data);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      window.__sslcTerminalWrites.push(btoa(binary));
+    } catch (e) {}
+    return write.call(this, data, callback);
+  };
+  window.__sslcTerminalHooked = true;
+  return true;
+})()
+"""
+
+# The writes recorded since the previous call, base64-encoded.
+TERMINAL_DRAIN_JS = "(() => { const w = window.__sslcTerminalWrites || []; window.__sslcTerminalWrites = []; return w; })()"
+
+
+class TerminalLog:
+    """Appends what Termius writes to its terminal emulator to TERMINAL_LOG, for SSH-State-Learner's TERMINAL channel:
+    the counterpart of a CLI client's writes to its tty. Termius renders the terminal to a canvas, so the bytes are
+    taken where they enter xterm.js (see TERMINAL_HOOK_JS). Server text that Termius shows outside the terminal is not
+    covered; in the free app, banners, debug and disconnect messages are not shown at all (checked with Termius
+    10.4.1), and extended data is not written to the terminal either."""
+
+    def __init__(self, cdp, path):
+        self.cdp = cdp
+        self.path = path
+        self.hooked = False
+
+    def poll(self):
+        if not self.hooked:
+            self.hooked = bool(self.cdp.eval(TERMINAL_HOOK_JS))
+            if self.hooked:
+                log("terminal writes are recorded")
+            return
+        writes = self.cdp.eval(TERMINAL_DRAIN_JS) or []
+        if writes:
+            with open(self.path, "ab") as f:
+                for chunk in writes:
+                    f.write(base64.b64decode(chunk))
+
+
 def classify(screen):
     """Names the wizard step the connection tab shows, if any the connection waits for."""
     text, buttons = screen["text"], screen["buttons"]
@@ -372,6 +454,7 @@ def main(argv):
             import_known_hosts(cdp)
         mirror = KnownHostsMirror(cdp)
         mirror.sync()
+        terminal = TerminalLog(cdp, TERMINAL_LOG_PATH) if TERMINAL_LOG_PATH else None
         address = f"[{host}]" if ":" in host else host
         termius.open(f"ssh://{quote(username, safe='')}@{address}:{port}")
 
@@ -382,6 +465,8 @@ def main(argv):
                 log("Termius exited")
                 break
             mirror.sync()
+            if terminal:
+                terminal.poll()
             open_connections = connections(addresses, port)
             if open_connections and not connected:
                 connected = True
@@ -391,6 +476,8 @@ def main(argv):
                 linger_end = time.monotonic() + LINGER
                 while time.monotonic() < linger_end and termius.process.poll() is None:
                     mirror.sync()
+                    if terminal:
+                        terminal.poll()
                     time.sleep(POLL)
                 break
 
