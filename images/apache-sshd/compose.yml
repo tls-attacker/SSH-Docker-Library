@@ -62,3 +62,23 @@ services:
       target: apache-sshd-server
       args:
         VERSION: "2.18.0"
+  apache-sshd-client-automated-2.20.0:
+    image: rub-nds/apache-sshd-client-automated:2.20.0
+    build:
+      context: .
+      target: apache-sshd-client-automated
+      args:
+        VERSION: "2.20.0"
+    profiles: [client-automated]
+  apache-sshd-client-automated-2.20.1:
+    image: rub-nds/apache-sshd-client-automated:2.20.1
+    build:
+      context: .
+      target: apache-sshd-client-automated
+      args:
+        VERSION: "2.20.1"
+        # current LTS, as for JSch
+        VERSION_JAVA: "25"
+        # Bouncy Castle for sshd-core's ML-KEM and sntrup761 key exchanges (not in Apache's distribution)
+        VERSION_BC: "1.87"
+    profiles: [client-automated]

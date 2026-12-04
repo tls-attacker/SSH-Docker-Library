@@ -1,0 +1,48 @@
+#!/usr/bin/expect -f
+# Runs Apache MINA SSHD's command line client (sshd-cli, bin/ssh.sh of the binary distribution) unchanged:
+#   ssh.sh -p port -w password user@host command
+# The password comes from -w, sshd-cli's own option for it; everything else (authentication order, algorithms,
+# host key verification against ~/.ssh/known_hosts) is sshd-cli's default.
+#
+# Usage: login.exp host port user password [command]
+
+set ip [lindex $argv 0]
+set port [lindex $argv 1]
+set user [lindex $argv 2]
+set password [lindex $argv 3]
+set command [lindex $argv 4]
+if {$command eq ""} {
+    set command "pwd"
+}
+
+# sshd-cli accepts and stores a host key it does not know without asking (DefaultKnownHostsServerKeyVerifier with
+# the accept-all delegate). It asks only about a key that differs from the one in known_hosts: ACCEPT_HOSTKEY answers
+# that prompt. Unset, sshd-cli's documented StrictHostKeyChecking=no turns host key checks off, as before.
+set options {}
+set hostkey_answer ""
+if {[info exists env(ACCEPT_HOSTKEY)]} {
+    switch -- $env(ACCEPT_HOSTKEY) {
+        yes { set hostkey_answer "y" }
+        no { set hostkey_answer "n" }
+        default {
+            puts stderr "ACCEPT_HOSTKEY=$env(ACCEPT_HOSTKEY) is not supported by Apache MINA SSHD"
+            exit 1
+        }
+    }
+} else {
+    set options {-o StrictHostKeyChecking=no}
+}
+
+spawn /opt/apache-sshd/bin/ssh.sh -p $port -w $password {*}$options $user@$ip $command
+
+# wait for the client to end by itself (the learner closes the connection at the end of each query): a time
+# limit here kills the client in the middle of a long query. Any other prompt (keyboard-interactive questions that
+# are not a password prompt, a password change) stays unanswered, as by a user who does not type anything.
+set timeout -1
+expect {
+    -ex "Accept key and update known hosts: y/\[N\]" {
+        send "$hostkey_answer\r"
+        exp_continue
+    }
+    eof
+}

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Entry point of the automated Termius client: a display, a D-Bus session and an unlocked keyring for Termius, then
+# the driver (termius_driver.py) with all arguments.
+set -euo pipefail
+
+# Termius refuses to start on Linux without SHELL (an invariant in its main process), which containers do not set
+export SHELL="${SHELL:-/bin/bash}"
+export DISPLAY=:99
+
+# Termius may only reach loopback and the SSH server (TERMIUS_ALLOWED_ADDRESSES, set by the driver); keeps an
+# LD_PRELOAD of a tracer (SSH-State-Learner's --observe shim)
+export LD_PRELOAD="/usr/local/lib/termius/termius-offline.so${LD_PRELOAD:+:$LD_PRELOAD}"
+
+# Only the socket file in /tmp/.X11-unix: TCP and abstract sockets would be shared by all containers on the host
+# network (the learner runs its client containers with --network host). -noreset: without it, Xvfb resets when its
+# last client leaves and recompiles the keymap (sh, xkbcomp), which a tracer would see in a random step
+Xvfb :99 -screen 0 1280x800x24 -nolisten tcp -nolisten local -noreset >/dev/null 2>&1 &
+for _ in $(seq 100); do
+    [ -S /tmp/.X11-unix/X99 ] && break
+    sleep 0.05
+done
+
+# Termius keeps its vault key in the Secret Service; a keyring created with a password needs no unlock prompt
+exec dbus-run-session -- bash -c '
+    eval "$(printf termius | gnome-keyring-daemon --unlock --components=secrets)"
+    export GNOME_KEYRING_CONTROL
+    exec python3 -I /usr/local/lib/termius/termius_driver.py "$@"' termius-client "$@"

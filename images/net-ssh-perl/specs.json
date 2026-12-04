@@ -1,0 +1,13 @@
+{
+    "name": "net-ssh-perl",
+    "url": "https://metacpan.org/dist/Net-SSH-Perl",
+    "capabilities": {
+        "server": false,
+        "client": false,
+        "automatedClient": true
+    },
+    "multistage": true,
+    "automatedClientVersions": [
+        "2.144"
+    ]
+}

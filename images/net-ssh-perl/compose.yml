@@ -1,0 +1,9 @@
+services:
+  net-ssh-perl-client-automated-2.144:
+    image: rub-nds/net-ssh-perl-client-automated:2.144
+    build:
+      context: .
+      target: net-ssh-perl-client-automated
+      args:
+        VERSION: "2.144"
+    profiles: [client-automated]

@@ -1,0 +1,17 @@
+services:
+  swift-nio-ssh-client-automated-0.15.1:
+    image: rub-nds/swift-nio-ssh-client-automated:0.15.1
+    build:
+      context: .
+      target: swift-nio-ssh-client-automated
+      args:
+        VERSION: "0.15.1"
+    profiles: [client-automated]
+  swift-nio-ssh-client-automated-0.15.3:
+    image: rub-nds/swift-nio-ssh-client-automated:0.15.3
+    build:
+      context: .
+      target: swift-nio-ssh-client-automated
+      args:
+        VERSION: "0.15.3"
+    profiles: [client-automated]

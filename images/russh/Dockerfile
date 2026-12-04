@@ -63,3 +63,37 @@ LABEL ssh.implementation.name="russh" \
       ssh.implementation.version="${VERSION}" \
       ssh.implementation.type="client"
 ENTRYPOINT [ "/install/bin/russh-client" ]
+
+# Automated client: client_exec_simple patched (password-client.patch) to log
+# in with a password instead of a key, to prefer ecdh-sha2-nistp521 and to
+# answer the host key prompt as ACCEPT_HOSTKEY says. The patch applies to the
+# releases 0.50.1 to 0.62.7, see automatedClientVersions in specs.json. In
+# 0.65, check_server_key takes a PublicKeyOrCertificate; for 0.65.4 the PATCH
+# build argument selects password-client-0.65.patch, the same change for it
+# (a host certificate is checked by the key it certifies). Instead of the one
+# ecdh-sha2-nistp521 method, it offers every key exchange method 0.65 implements
+# (its default order, then the ECDH NIST curves; no SHA-1 methods, no strict KEX
+# marker), so the learner can pick any family with --kex.
+FROM russh-base AS russh-automated-build
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends patch \
+    && rm -rf /var/lib/apt/lists/*
+COPY password-client*.patch /app/
+ARG PATCH=password-client.patch
+# optional, to bound the memory of the build
+ARG CARGO_BUILD_JOBS
+RUN patch -p1 < "/app/${PATCH}" && \
+    cargo build --release --manifest-path russh/Cargo.toml --example client_exec_simple && \
+    cp target/release/examples/client_exec_simple /install/bin/russh-client-automated
+
+FROM debian:bookworm-slim AS russh-client-automated
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl3 ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=russh-automated-build /install/bin/russh-client-automated /install/bin/russh-client
+ARG VERSION
+LABEL ssh.implementation.name="russh" \
+      ssh.implementation.version="${VERSION}" \
+      ssh.implementation.type="client-automated"
+# answers the host key prompt as ACCEPT_HOSTKEY says, see README.md
+LABEL ssh.client.accept-hostkey="yes,once,no"
+ENTRYPOINT [ "/install/bin/russh-client" ]

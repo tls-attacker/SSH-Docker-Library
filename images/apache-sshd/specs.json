@@ -4,7 +4,7 @@
     "capabilities": {
         "server": true,
         "client": false,
-        "automatedClient": false
+        "automatedClient": true
     },
     "multistage": true,
     "serverVersions": [
@@ -17,5 +17,9 @@
         "2.16.0",
         "2.17.1",
         "2.18.0"
+    ],
+    "automatedClientVersions": [
+        "2.20.0",
+        "2.20.1"
     ]
 }

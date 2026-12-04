@@ -1,0 +1,14 @@
+{
+    "name": "net-ssh-ruby",
+    "url": "https://github.com/net-ssh/net-ssh",
+    "capabilities": {
+        "server": false,
+        "client": false,
+        "automatedClient": true
+    },
+    "multistage": true,
+    "automatedClientVersions": [
+        "8.0.4",
+        "8.2.0"
+    ]
+}
