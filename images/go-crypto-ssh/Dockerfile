@@ -55,7 +55,8 @@ ENTRYPOINT [ "/usr/local/bin/ssh-client" ]
 
 # Automated client: files/automated_client.go, x/crypto's ExampleDial (password,
 # one command) with a known_hosts check that answers unknown keys as
-# ACCEPT_HOSTKEY says.
+# ACCEPT_HOSTKEY says, and x/crypto's default key exchange list followed by
+# diffie-hellman-group-exchange-sha256 (implemented, not offered by default).
 # hadolint ignore=DL3049
 FROM go-crypto-ssh-builder AS go-crypto-ssh-automated-builder
 COPY files/automated_client.go ./
