@@ -63,6 +63,10 @@ COPY sshd_config /install/sshd_config
 COPY --from=wolfssh-builder /install/wolfSSL/lib* /lib/
 COPY --from=wolfssh-builder /src/wolfssh/apps /install/apps/
 COPY --from=wolfssh-builder /src/wolfssh/keys /keys
+# wolfSSH 1.6.0 refuses a host key that is group- or world-writable and
+# then exits with status 0, so the daemon dies silently. Upstream ships
+# these test keys as 0664. 1.5.0 and earlier do not check.
+RUN chmod -R g=,o= /keys
 
 RUN useradd --system --no-create-home sshd && mkdir -p "/var/empty"
 
